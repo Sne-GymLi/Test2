@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lichtmission – Das Signal vom Eis</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1522;--panel:#172437;--line:#35465f;--ink:#f2f6fd;--muted:#c0cde0;--mint:#83f4d0;--gold:#ffda80}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#223850,transparent 52%),var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:.9rem}
+.brand{font-weight:800;letter-spacing:.1em;color:var(--mint)}
+#progress{color:var(--muted);text-align:right}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:26px 0}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#24354a;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+nav button{font-size:.86rem;text-align:left;overflow-wrap:anywhere}
+button:hover:not(:disabled){border-color:var(--mint)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-current=step]{background:var(--mint);color:#10251f;border-color:var(--mint);font-weight:750}
+button:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.045em;margin:8px 0 16px}
+h2{font-size:1.15rem;margin:0 0 8px}
+.eyebrow{color:var(--mint);font-size:.85rem;font-weight:750;letter-spacing:.07em;margin:0}
+.story{font-size:1.12rem;color:var(--muted);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.4vw,24px)}
+.card p{margin:0 0 12px}
+.quiz{margin-top:16px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:700;margin-bottom:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer}
+input{accent-color:var(--mint)}
+.choice input{margin-top:.45em;flex:none}
+.feedback{color:var(--gold);margin-top:10px!important;margin-bottom:0!important}
+.feedback:empty{display:none}
+.good{color:var(--mint)}
+figure{margin:0}
+canvas{display:block;width:100%;height:auto;background:#101b2b;border-radius:8px;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:.92rem;margin:9px 0 12px}
+.controls{margin:12px 0}
+.controls label{display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.controls input[type=range]{width:100%;margin:12px 0}
+.readout{color:var(--mint);font-variant-numeric:tabular-nums}
+footer{display:flex;justify-content:space-between;gap:8px;padding:24px 0 40px}
+.primary{background:var(--mint);color:#10251f;font-weight:750;border-color:var(--mint)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}nav{gap:4px}nav button{padding:8px 5px;text-align:center}.quiz{margin-top:0}.grid>.copy{display:contents}.intro{grid-row:1}.lab{grid-row:2}.quiz{grid-row:3}}
+</style>
+</head>
+<body>
+<header><span class="brand">LICHTMISSION</span><span id="progress"></span></header>
+<main>
+<nav id="stations" aria-label="Lernstationen"></nav>
+<div class="grid">
+<section class="copy">
+<div class="intro">
+<p class="eyebrow" id="step"></p>
+<h1 id="title" tabindex="-1"></h1>
+<p class="story" id="story"></p>
+<section class="card" aria-labelledby="info-title">
+<h2 id="info-title">Was du wissen musst</h2>
+<p id="info"></p>
+</section>
+</div>
+<form class="card quiz" id="quiz">
+<fieldset><legend id="question"></legend><div id="choices"></div></fieldset>
+<button type="submit">Antwort prüfen</button>
+<p class="feedback" id="feedback" role="status"></p>
+</form>
+</section>
+<section class="card lab">
+<h2 id="lab-title">Dein Optiklabor</h2>
+<figure>
+<canvas id="diagram" width="640" height="420" role="img" aria-label="Strahlengang im Optiklabor"></canvas>
+<figcaption id="caption"></figcaption>
+</figure>
+<div id="controls" class="controls"></div>
+<p id="readout" class="readout"></p>
+</section>
+</div>
+<footer><button id="back" type="button">Zurück</button><button id="next" class="primary" type="button">Weiter</button></footer>
+</main>
+<script>
+'use strict';
+const stations = [
+  {
+    label: 'Das Lot', title: 'Das Signal vom Eis',
+    story: 'Ein Schneesturm hat den Lichtsender der Polarstation verstellt. Deine Aufgabe ist es, den Strahl wieder auf den Empfänger zu lenken. Zuerst untersuchst du, wie das Licht auf das Schutzglas trifft.',
+    info: 'Das Lot ist eine gedachte Linie durch den Auftreffpunkt. Es steht senkrecht auf der Grenzfläche. Den Einfallswinkel misst du zwischen dem einfallenden Strahl und dem Lot.',
+    task: 'Stelle 0° ein. Wie trifft der Strahl auf das Glas?',
+    choices: ['Entlang der Glasoberfläche', 'Senkrecht zur Glasoberfläche', 'Unter 45° zum Lot'],
+    correct: 1, hint: 'Bei 0° liegt der Strahl auf der gestrichelten Linie. Wie steht diese Linie zur Grenzfläche?',
+    success: 'Genau. Bei 0° fällt der Strahl entlang des Lots ein.',
+    caption: 'Gold zeigt den einfallenden Strahl. Die gestrichelte Linie ist das Lot.',
+    angle: 35
+  },
+  {
+    label: 'Luft → Glas', title: 'Die erste Ablenkung',
+    story: 'Der Sender leuchtet wieder. Sobald der Strahl schräg auf das Schutzglas trifft, verschiebt sich der Lichtfleck.',
+    info: 'Beim Übergang von Luft in Glas wird Licht bei schrägem Einfall zum Lot hin gebrochen. Bei senkrechtem Einfall behält der Strahl seine Richtung.',
+    task: 'Stelle den Einfallswinkel auf 60°. Was beobachtest du?',
+    choices: ['Im Glas ist der Winkel zum Lot kleiner.', 'Im Glas ist der Winkel zum Lot größer.', 'Die beiden Winkel sind gleich groß.'],
+    correct: 0, hint: 'Vergleiche den goldenen und den mintfarbenen Winkel. Beide beginnen am Lot.',
+    success: 'Richtig. Im Glas beträgt der Winkel zum Lot etwa 35°.',
+    caption: 'Gold markiert den einfallenden Strahl, Mint den Strahl im Glas.',
+    angle: 45
+  },
+  {
+    label: 'Glasplatte', title: 'Durch das Schutzfenster',
+    story: 'Der Strahl muss das Glas auch wieder verlassen. Du untersuchst, wo er hinter dem Schutzfenster ankommt.',
+    info: 'Beim Austritt aus Glas in Luft wird der Strahl vom Lot weg gebrochen. Bei einer Glasplatte stehen beide Lote parallel. Ein schräg einfallender Strahl tritt deshalb parallel zu seiner ursprünglichen Richtung aus und ist seitlich versetzt.',
+    task: 'Probiere 0° und 45°. Wann siehst du einen seitlichen Versatz?',
+    choices: ['Bei beiden Winkeln', 'Nur bei 0°', 'Nur bei 45°'],
+    correct: 2, hint: 'Verlängere den einfallenden Strahl in Gedanken entlang der feinen Punktlinie. Wann weicht der austretende Strahl davon ab?',
+    success: 'Genau. Bei 45° ist der austretende Strahl parallel versetzt. Bei 0° bleibt er auf derselben Geraden.',
+    caption: 'Die feine Punktlinie zeigt den geraden Weg, den der Strahl ohne Glas nehmen würde.',
+    angle: 45
+  },
+  {
+    label: 'Sammellinse', title: 'Zwei gekrümmte Flächen',
+    story: 'Am Sender findest du eine Sammellinse. Sie soll die Strahlen bündeln, damit der Empfänger das Signal erkennt.',
+    info: 'An einer gekrümmten Fläche hängt die Richtung des Lots vom Auftreffpunkt ab. Die Linse bricht den Strahl beim Eintritt ins Glas und beim Austritt in die Luft. Achsenparallele Strahlen werden dadurch zur optischen Achse hin gelenkt.',
+    task: 'Verschiebe den Strahl. Wo ändert ein Strahl oberhalb der optischen Achse seine Richtung?',
+    choices: ['Nur beim Eintritt in die Linse', 'Nur beim Austritt aus der Linse', 'Beim Eintritt und beim Austritt'],
+    correct: 2, hint: 'Verfolge die drei farbigen Abschnitte des Strahls. An wie vielen Übergängen erkennst du einen Knick?',
+    success: 'Richtig. Beide Glasoberflächen lenken den oberen Strahl zur optischen Achse hin.',
+    caption: 'Die waagerechte Linie ist die optische Achse. Die kurzen gestrichelten Linien sind die Lote an den Auftreffpunkten.',
+    height: 55
+  },
+  {
+    label: 'Signaltest', title: 'Richte den Empfänger aus',
+    story: 'Jetzt zählt die Ausrichtung. Verschiebe den Empfänger auf der optischen Achse, bis ihn das Lichtbündel erreicht.',
+    info: 'Eine Sammellinse bündelt achsenparallel einfallende Strahlen in der Nähe des Brennpunkts. Die Strahlen einer echten kugelförmigen Linse können die Achse an etwas unterschiedlichen Stellen schneiden.',
+    task: 'Warum kann die Sammellinse das parallele Lichtbündel sammeln?',
+    choices: ['Weil Glas alle Strahlen zur selben Richtung zwingt.', 'Weil die gekrümmten Flächen die Strahlen je nach Auftreffpunkt unterschiedlich brechen.', 'Weil das Licht erst im Empfänger gebrochen wird.'],
+    correct: 1, hint: 'Vergleiche den mittleren Strahl mit den äußeren. Wie stehen die Lote an ihren Auftreffpunkten?',
+    success: 'Genau. Die Form beider Grenzflächen bestimmt, wie stark jeder Strahl abgelenkt wird.',
+    caption: 'Verschiebe die Empfängermarkierung, bis alle fünf Strahlen das Empfangsfeld treffen.',
+    receiver: 410
+  }
+];
+const $ = id => document.getElementById(id);
+const ctx = $('diagram').getContext('2d');
+const completed = new Set();
+const values = stations.map(s => s.angle ?? s.height ?? s.receiver);
+let current = 0;
+let finished = false;
+let aligned = false;
+const gold = '#ffda80', mint = '#83f4d0', ice = '#a9cefb', pale = '#c0cde0';
+const radians = degrees => degrees * Math.PI / 180;
+const degrees = radians => radians * 180 / Math.PI;
+const format = number => Math.round(number).toLocaleString('de-DE') + '°';
+const point = (x,y) => ({x,y});
+const dot = (a,b) => a.x*b.x+a.y*b.y;
+function line(a,b,color,width=2,dash=[]) {
+  ctx.beginPath();
+  ctx.setLineDash(dash);
+  ctx.strokeStyle=color;
+  ctx.lineWidth=width;
+  ctx.moveTo(a.x,a.y);
+  ctx.lineTo(b.x,b.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+function label(text,x,y,color=pale) {
+  ctx.font='600 25px system-ui, sans-serif';
+  ctx.fillStyle=color;
+  ctx.fillText(text,x,y);
+}
+function marker(p,color) {
+  ctx.beginPath();
+  ctx.fillStyle=color;
+  ctx.arc(p.x,p.y,5,0,Math.PI*2);
+  ctx.fill();
+}
+function arc(p,r,start,end,color) {
+  if (Math.abs(end-start)<0.001) return;
+  ctx.beginPath();
+  ctx.strokeStyle=color;
+  ctx.lineWidth=3;
+  ctx.arc(p.x,p.y,r,Math.min(start,end),Math.max(start,end));
+  ctx.stroke();
+}
+function plane(angle, slab) {
+  const a=radians(angle);
+  const b=Math.asin(Math.sin(a)/1.5);
+  const entry=point(slab?198:230,148);
+  const start=point(entry.x-143*Math.sin(a), entry.y-143*Math.cos(a));
+  const thickness=106;
+  const exit=point(entry.x+thickness*Math.tan(b),entry.y+thickness);
+  ctx.fillStyle='#213c57';
+  ctx.fillRect(0,entry.y,640,slab?thickness:420-entry.y);
+  line(point(0,entry.y),point(640,entry.y),ice);
+  line(point(entry.x,16),point(entry.x,slab?exit.y-14:395),pale,2,[7,7]);
+  label('Luft',530,62);
+  label('Glas',530,212,ice);
+  label('Lot',entry.x+12,36);
+  line(start,entry,gold,4);
+  marker(start,gold);
+  arc(entry,49,-Math.PI/2-a,-Math.PI/2,gold);
+  if(current>0) {
+    const end=slab?exit:point(entry.x+228*Math.tan(b),entry.y+228);
+    line(entry,end,mint,4);
+    arc(entry,62,Math.PI/2-b,Math.PI/2,mint);
+  }
+  if(slab) {
+    line(point(0,exit.y),point(640,exit.y),ice);
+    line(point(exit.x,exit.y-55),point(exit.x,403),pale,2,[7,7]);
+    line(entry,point(entry.x+247*Math.tan(a),395),'#879bb3',2,[3,7]);
+    const length=Math.min(145/Math.cos(a),(625-exit.x)/Math.max(Math.sin(a),.001));
+    line(exit,point(exit.x+length*Math.sin(a),exit.y+length*Math.cos(a)),gold,4);
+    label('Luft',530,363);
+  }
+}
+const axis=210, radius=175, centerLeft=329, centerRight=269;
+function bend(direction, normal, ratio) {
+  const cosine=-dot(direction,normal);
+  const alongNormal=ratio*cosine-Math.sqrt(1-ratio*ratio*(1-cosine*cosine));
+  return point(ratio*direction.x+alongNormal*normal.x,ratio*direction.y+alongNormal*normal.y);
+}
+function trace(height) {
+  const entry=point(centerLeft-Math.sqrt(radius*radius-height*height),axis-height);
+  const normalIn=point((entry.x-centerLeft)/radius,-height/radius);
+  const inside=bend(point(1,0),normalIn,1/1.5);
+  const offset=point(entry.x-centerRight,entry.y-axis);
+  const projection=dot(inside,offset);
+  const distance=-projection+Math.sqrt(projection*projection+radius*radius-dot(offset,offset));
+  const exit=point(entry.x+distance*inside.x,entry.y+distance*inside.y);
+  const normalOut=point((centerRight-exit.x)/radius,(axis-exit.y)/radius);
+  const outside=bend(inside,normalOut,1.5);
+  return {entry,exit,normalIn,normalOut,outside};
+}
+function atX(ray,x) {
+  return ray.exit.y+(x-ray.exit.x)*ray.outside.y/ray.outside.x;
+}
+function lens(value,bundle) {
+  const half=Math.acos((centerLeft-centerRight)/(2*radius));
+  ctx.beginPath();
+  ctx.arc(centerLeft,axis,radius,Math.PI-half,Math.PI+half);
+  ctx.arc(centerRight,axis,radius,-half,half);
+  ctx.closePath();
+  ctx.fillStyle='#213c57';
+  ctx.fill();
+  ctx.strokeStyle=ice;
+  ctx.lineWidth=3;
+  ctx.stroke();
+  line(point(12,axis),point(628,axis),pale,2,[9,8]);
+  label('Optische Achse',20,axis+34);
+  const rays=(bundle?[-80,-40,0,40,80]:[value]).map(trace);
+  for(const ray of rays) {
+    const {entry,exit,normalIn,normalOut}=ray;
+    if(!bundle) {
+      for(const [p,n] of [[entry,normalIn],[exit,normalOut]]) {
+        line(point(p.x-49*n.x,p.y-49*n.y),point(p.x+49*n.x,p.y+49*n.y),pale,2,[5,6]);
+      }
+    }
+    line(point(19,entry.y),entry,gold,3);
+    line(entry,exit,mint,3);
+    line(exit,point(620,atX(ray,620)),ice,3);
+    if(!bundle){marker(entry,gold);marker(exit,mint);}
+  }
+  if(bundle) {
+    aligned=rays.every(ray=>Math.abs(atX(ray,value)-axis)<=11);
+    const color=aligned?mint:gold;
+    line(point(value,axis-34),point(value,axis+34),color,2,[3,5]);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=3;
+    ctx.strokeRect(value-7,axis-11,14,22);
+    label('Empfänger',Math.min(value-70,476),axis-47,color);
+  }
+}
+function draw() {
+  const value=values[current];
+  ctx.clearRect(0,0,640,420);
+  if(current<3) {
+    plane(value,current===2);
+    $('readout').textContent=current===0?'Einfallswinkel '+format(value):
+      'Luft '+format(value)+' · Glas '+format(degrees(Math.asin(Math.sin(radians(value))/1.5)))+
+      (current===2?' · Austritt '+format(value):'');
+  } else {
+    lens(value,current===4);
+    $('readout').textContent=current===4?(aligned?'Empfangsfeld getroffen':'Empfangsfeld noch nicht getroffen'):
+      value===0?'Der Strahl verläuft entlang der Achse.':'Der Strahl trifft oberhalb der Achse auf.';
+  }
+  $('diagram').setAttribute('aria-label',$('caption').textContent+' '+$('readout').textContent);
+  const output=$('setting-value');
+  output.textContent=current<3?format(value):current===3?(value===0?'auf der Achse':value+' Einheiten über der Achse'):value+' Einheiten';
+  updateNavigation();
+}
+function updateNavigation() {
+  $('progress').textContent=completed.size+' von 5 Aufgaben gelöst';
+  $('back').disabled=current===0 && !finished;
+  $('next').disabled=!finished && (!completed.has(current)||(current===4&&!aligned));
+  $('next').textContent=finished?'Neu starten':current===4?'Mission abschließen':'Weiter';
+}
+function render(focus=false) {
+  $('stations').replaceChildren(...stations.map((station,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=(index+1)+' · '+station.label;
+    if(index===current&&!finished) button.setAttribute('aria-current','step');
+    button.addEventListener('click',()=>{current=index;finished=false;render(true);});
+    return button;
+  }));
+  $('quiz').hidden=finished;
+  $('controls').hidden=finished;
+  if(finished) {
+    $('step').textContent='MISSION ERFÜLLT';
+    $('title').textContent='Die Polarstation empfängt dein Signal';
+    $('story').textContent='Das Schutzfenster und die Sammellinse sind richtig ausgerichtet. Deine Station kann wieder Lichtsignale empfangen.';
+    $('info').textContent='Erkläre deinem Sitznachbarn, warum eine ebene Glasplatte einen schrägen Strahl versetzt, während eine Sammellinse parallele Strahlen bündelt. Verwende dabei die Wörter Lot, Brechung und optische Achse.';
+    updateNavigation();
+  } else {
+    const station=stations[current];
+    $('step').textContent='STATION '+(current+1)+' / 5';
+    for(const id of ['title','story','info','caption']) $(id).textContent=station[id];
+    $('question').textContent=station.task;
+    $('choices').replaceChildren(...station.choices.map((choice,index)=>{
+      const label=document.createElement('label');
+      label.className='choice';
+      const input=document.createElement('input');
+      input.type='radio';input.name='answer';input.value=index;
+      input.checked=completed.has(current)&&index===station.correct;
+      label.append(input,choice);
+      return label;
+    }));
+    $('feedback').textContent=completed.has(current)?station.success:'';
+    $('feedback').classList.toggle('good',completed.has(current));
+    const label=current<3?'Einfallswinkel':current===3?'Strahlhöhe':'Position des Empfängers';
+    $('controls').innerHTML='<label for="setting">'+label+' <output id="setting-value" for="setting"></output></label><input id="setting" type="range">';
+    const setting=$('setting');
+    setting.min=current===4?390:0;
+    setting.max=current===4?605:current===3?110:65;
+    setting.value=values[current];
+    setting.addEventListener('input',()=>{
+      values[current]=Number(setting.value);
+      draw();
+    });
+    draw();
+  }
+  if(focus) $('title').focus();
+}
+$('quiz').addEventListener('submit',event=>{
+  event.preventDefault();
+  const answer=new FormData(event.currentTarget).get('answer');
+  const station=stations[current];
+  const correct=answer!==null&&Number(answer)===station.correct;
+  if(correct) completed.add(current);
+  $('feedback').classList.toggle('good',correct);
+  $('feedback').textContent=answer===null?'Wähle zuerst eine Antwort.':correct?station.success:station.hint;
+  updateNavigation();
+});
+$('back').addEventListener('click',()=>{
+  if(finished) finished=false;
+  else if(current>0) current--;
+  render(true);
+});
+$('next').addEventListener('click',()=>{
+  if(finished) {
+    completed.clear();
+    stations.forEach((s,i)=>{values[i]=s.angle??s.height??s.receiver;});
+    current=0;finished=false;
+  } else if(current===4 && completed.size<stations.length) {
+    current=stations.findIndex((_,index)=>!completed.has(index));
+  } else if(current===4) finished=true;
+  else current++;
+  render(true);
+});
+render();
+</script>
+</body>
+</html>
