@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f1e3">
-<meta name="description" content="Ein interaktiver Lernpfad zu römischen Zahlen für Klasse 5. Löse sechs Rätsel und knacke den Code der Vorratskammer.">
+<meta name="description" content="Ein 90-minütiger Escape-Lernpfad zu römischen Zahlen für Klasse 5 mit Heftaufträgen, sechs Rätselstationen und einem Zahlenschloss.">
 <title>Die Spur der römischen Zahlen · Mathe-Lernpfad</title>
 <style>
 :root {
@@ -152,6 +152,44 @@ fieldset legend { padding: 0; }
 .dialog h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.045em; }
 .dialog p { margin: 10px 0; line-height: 1.5; }
 .dialog .actions { justify-content: flex-end; }
+.hero { background: #102a24; }
+.hero::after { background: linear-gradient(90deg, #102d26 0%, #102d26 25%, #102d26f5 38%, #102d26ab 53%, #102d2610 78%); }
+.route .section-head { align-items: start; }
+.section-head .btn { flex: none; }
+.station-card.locked, .station-card.locked:hover { background: #eeeadd; border: 1px dashed var(--line); cursor: default; transform: none; }
+.station-card.locked .tile { opacity: .8; }
+.lesson-banner { background: radial-gradient(ellipse at 100% 80%, #2f5340, #122e25 73%); }
+.lesson-banner.finale { background: radial-gradient(ellipse at 100% 80%, #60472d, #211e19 74%); }
+.lesson-emblem { border-color: #e7c8849c; }
+.clue-board { border: 1px solid #c9c4aa; background: #ede8d5; border-radius: var(--radius); padding: 18px; margin-top: 17px; }
+.briefing { background: #ece7d4; border-radius: 12px; padding: 11px 14px; margin: 0 0 13px; line-height: 1.55; }
+.clue-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 11px; }
+.clue-head h2, .clue-head p { margin: 0; }
+.clue-head p { color: var(--muted); font-size: .86rem; }
+.clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 7px; }
+.clue { background: var(--surface); border-radius: 9px; display: grid; text-align: center; padding: 7px; gap: 2px; min-width: 0; }
+.clue.missing { border: 1px dashed #a9a58e; color: var(--muted); background: transparent; }
+.clue b { font: bold 1.26rem Georgia, serif; }
+.clue span { font-size: .82rem; font-weight: 750; }
+.notebook { background: #fff3d4; border: 1px solid #d5bd85; border-radius: 12px; padding: 13px 15px; margin-top: 18px; }
+.notebook h3 { margin: 0; font-size: 1.13rem; }
+.notebook ol { margin: 8px 0; padding-left: 1.35em; line-height: 1.55; }
+.notebook li + li { margin-top: 5px; }
+.notebook p { margin: 8px 0 0; }
+.notebook-check { display: block; margin-top: 12px; }
+.notebook-check input { accent-color: var(--green); margin-right: 4px; }
+.seal { background: #e6edd9; border: 1px solid #c7d4ae; border-radius: 12px; padding: 13px; margin-block: 12px; }
+.seal p { margin: 5px 0; }
+.seal strong { color: #204c36; }
+.lock-note { padding: 10px 12px; background: #28271d; color: #fff6db; border-radius: 8px; line-height: 1.6; margin-bottom: 13px; }
+.lock-note ol { padding-left: 1.3em; margin: 8px 0; }
+.answer.code { max-width: 13rem; min-height: 58px; border: 2px solid #806640; background: #fff3d4; font: bold 1.5rem ui-monospace, monospace; letter-spacing: .3em; text-align: center; }
+.timer-note { margin: 0; }
+.lesson-grid .practice { scroll-margin-block: 16px; }
+@media (max-width: 560px) {
+  .route .section-head { flex-wrap: wrap; gap: 8px; }
+  .section-head .btn { min-height: 39px; }
+}
 @media (max-width: 1030px) {
   .wrap { width: calc(100% - 48px); }
   .station-card { grid-template-columns: 55px minmax(0, 1fr) auto; gap: 9px; padding: 13px; }
@@ -205,24 +243,31 @@ fieldset legend { padding: 0; }
     <div class="hero">
       <div class="hero-art" aria-hidden="true"></div>
       <div class="hero-inner">
-        <p class="label">Mathe · Klasse 5</p>
+        <p class="label">Mathe · Klasse 5 · 90 Minuten</p>
         <h1 id="pageTitle" tabindex="-1">Die Spur der<br><span>römischen Zahlen</span></h1>
-        <p>Asterix hat eine Spur. Obelix hat Hunger. Und der neue Riegel der Vorratskammer hat einen römischen Zahlencode. Hilf den beiden, die Hinweise im Dorf zu entschlüsseln.</p>
+        <p>Die Karte zum Festmahl steckt in einer verriegelten Truhe. Asterix entdeckt fünf Bildzeichen am Schloss. Obelix findet eine Notiz darunter: „Wer die Zeichen lesen kann, findet den Weg.“</p>
         <button class="btn btn-gold" id="startPath" type="button">Spur aufnehmen <span aria-hidden="true">→</span></button>
       </div>
       <span class="hero-caption">Ein Dorf in Gallien</span>
     </div>
     <section class="route" id="route" aria-labelledby="routeTitle">
       <div class="section-head">
-        <div><h2 id="routeTitle" tabindex="-1">Dein Weg durchs Dorf</h2><p id="routeProgress">Kurze Erklärungen, kleine Rätsel und ein Code fürs Finale.</p></div>
+        <div><h2 id="routeTitle" tabindex="-1">Dein Weg durchs Dorf</h2><p id="routeProgress">Halte deine Spuren im Heft fest. In den ersten fünf Räumen findest du je einen Teil des Codes.</p></div>
+        <button class="btn btn-outline" type="button" id="openSchedule">Zeitplan für 90 Minuten</button>
       </div>
+      <p class="briefing"><strong>Vor dem ersten Raum · 8 Minuten.</strong> Lege dein Heft bereit. Schreibe den Titel ab und zeichne eine Tabelle mit drei Spalten: Bildzeichen, römische Zahl und Wert. Wenn ihr zu zweit rätselt, führt jede Person ihr eigenes Heft.</p>
       <div class="station-grid" id="stationGrid"></div>
+      <section class="clue-board" aria-labelledby="clueTitle">
+        <div class="clue-head"><h2 id="clueTitle">Deine Fundstücke</h2><p id="clueCount">0 von 5 gefunden</p></div>
+        <div class="clues" id="clueBoard"></div>
+      </section>
     </section>
     <section class="finish" id="finish" aria-labelledby="finishTitle" hidden>
-      <p class="label">Alle Stationen gelöst</p>
-      <h2 id="finishTitle" tabindex="-1">Die Vorratskammer ist offen!</h2>
-      <p>Asterix legt den Zahlencode weg. Obelix will zählen, wie viele Wildschweine noch da sind. Er kommt bis <strong>III</strong>. Als er noch einmal nachschaut, sind es nur noch <strong>II</strong>.</p>
-      <p><strong>Dein Rätsel zum Weitergeben.</strong> Denk dir eine römische Zahl zwischen 20 und 100 aus. Schreib sie auf und lass jemanden ihren Wert erklären. Woran erkennt ihr, ob addiert oder abgezogen wird?</p>
+      <p class="label">Fall gelöst · 8 Minuten zum Abschluss</p>
+      <h2 id="finishTitle" tabindex="-1">Die Truhe springt auf!</h2>
+      <p>Unter dem Deckel liegt die Karte. Asterix folgt den Markierungen. Obelix hat eine kürzere Methode: Er folgt dem Duft von gebratenen Wildschweinen.</p>
+      <p><strong>Abschluss im Heft.</strong> Schreibe einen Merksatz zur Addition und einen zur Subtraktion. Belege beide an derselben Zahl mit zwei Rechenschritten, etwa an <b>XIV = X + IV = 10 + (5 − 1) = 14</b>. Erfinde danach ein falsches Zahlenschild. Tausche es mit deinem Nachbarn und begründet eure Korrekturen.</p>
+      <p><strong>Wenn ihr noch Zeit habt.</strong> Erfindet einen neuen fünfstelligen Code. Schreibt für jede Ziffer ein römisches Fundstück und drei Hinweise, die genau eine Reihenfolge erlauben.</p>
     </section>
     <footer class="foot"><span id="saveInfo">Dein Fortschritt bleibt in diesem Browser.</span><button class="btn btn-subtle" id="openReset" type="button" hidden>Fortschritt zurücksetzen</button></footer>
   </section>
@@ -240,6 +285,13 @@ fieldset legend { padding: 0; }
   <p><strong>Wiederholen.</strong> I, X, C und M stehen höchstens dreimal direkt hintereinander. V, L und D kommen jeweils höchstens einmal vor.</p>
   <p><strong>Schreiben.</strong> Zerlege zuerst in Tausender, Hunderter, Zehner und Einer. <b>244</b> = 200 + 40 + 4 → <b>CCXLIV</b>. Lass Stellen mit einer 0 aus.</p>
 </dialog>
+<dialog class="dialog" id="schedule" aria-labelledby="scheduleTitle">
+  <div class="dialog-head"><h2 id="scheduleTitle">Zeitplan für 90 Minuten</h2><form method="dialog"><button class="btn btn-outline" type="submit" autofocus>Schließen</button></form></div>
+  <p>Lege dein Heft bereit. Trage die Überschrift <strong>Die Spur der römischen Zahlen</strong> ein und halte Platz für eine Tabelle mit <strong>Bildzeichen, römischer Zahl und Wert</strong> frei. Ihr könnt allein oder zu zweit rätseln. Jede Person führt ihr eigenes Heft.</p>
+  <table class="rule-table"><thead><tr><th scope="col">Abschnitt</th><th scope="col">Zeit</th></tr></thead><tbody id="scheduleRows"></tbody></table>
+  <p class="timer-note">Die Zeiten helfen bei der Planung. Tipps und Heftaufträge bleiben jederzeit verfügbar, sobald der Raum offen ist.</p>
+  <p><strong>Abschluss auch bei offener Spur.</strong> Tauscht im Heft je einen Merksatz und ein Beispiel zur Addition oder Subtraktion aus. Prüft gegenseitig die Rechnung und erklärt euren nächsten Schritt.</p>
+</dialog>
 <dialog class="dialog" id="reset" aria-labelledby="resetTitle">
   <h2 id="resetTitle">Lernpfad neu beginnen?</h2>
   <p>Deine Antworten und gelösten Stationen werden in diesem Browser gelöscht.</p>
@@ -247,96 +299,137 @@ fieldset legend { padding: 0; }
 </dialog>
 <script>
 'use strict';
+const openingMinutes = 8;
+const closingMinutes = 8;
 const symbols = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
 const stations = [
   {
-    title: 'Am Dorftor', skill: 'I, V und X kennenlernen', mark: 'I · V', tone: 'green',
-    story: 'Am Dorftor findet Asterix eine eingeritzte Nachricht. Darauf stehen I, V und X. Obelix tippt auf Initialen. Asterix dreht die Tafel um. Auf der Rückseite stehen drei Zahlenwerte.',
+    title: 'Das Dorftor', skill: 'Grundzeichen zuordnen und ordnen', mark: 'I · V', tone: 'green', minutes: 8,
+    clue: { name: 'Fackel', roman: 'V' },
+    story: 'Auf dem Tor hängt eine Wachstafel. Drei Zeichen sind eingeritzt: I, V und X. Obelix hält das X für eine Wegmarke. Asterix wischt den Staub fort. Unter jedem Buchstaben steht eine Zahl.',
     heading: 'Drei Zeichen, drei Werte',
     lesson: `<p>Die Römer schrieben Zahlen mit Buchstaben. Jedes Grundzeichen hat einen festen Wert. Beginne mit diesen drei.</p>
       <div class="symbols" aria-label="Grundzeichen">${symbolCards(['I', 'V', 'X'])}</div>
-      <p>Sprich sie laut aus. <b>I</b> steht für eins, <b>V</b> für fünf und <b>X</b> für zehn.</p>`,
+      <p>Selbst wenn jemand die Schilder vertauscht, steht I weiterhin für 1, V für 5 und X für 10.</p>`,
+    notes: [
+      'Schreibe die Regel auf: Jedes römische Grundzeichen hat einen festen Wert.',
+      'Lege eine Tabelle an und trage I = 1, V = 5 und X = 10 ein.',
+      'Ordne die Schilder X, I und V nach ihrem Wert. Schreibe auch auf, um wie viel X größer als V ist.'
+    ],
     questions: [
-      { prompt: 'Für welche Zahl steht das Zeichen V?', options: ['1', '5', '10'], answer: '5', hint: 'Schau auf die mittlere der drei Zeichenkarten.', explain: 'V steht für 5.' },
-      { prompt: 'Welches Zeichen schreibt Asterix für 10?', options: ['I', 'X', 'V'], answer: 'X', hint: 'Suche den größten Wert auf den drei Karten.', explain: 'X steht für 10.' },
-      { prompt: 'Auf welchem Schild stehen die Zeichen vom kleinsten zum größten Wert?', options: ['X, V, I', 'V, I, X', 'I, V, X'], answer: 'I, V, X', hint: 'Ersetze die Buchstaben im Kopf durch 1, 5 oder 10.', explain: 'I, V, X entspricht 1, 5, 10.' }
+      { prompt: 'Asterix sucht den Stempel mit dem Wert 5. Welchen nimmt er?', options: ['I', 'V', 'X'], answer: 'V', hint: 'Schau auf die mittlere Zeichenkarte.', explain: 'V steht für 5.' },
+      { prompt: 'Welche Reihe ist vom kleinsten zum größten Wert geordnet?', options: ['X, V, I', 'V, I, X', 'I, V, X'], answer: 'I, V, X', hint: 'Lies deine geordnete Reihe im Heft.', explain: 'I, V, X entspricht 1, 5, 10.' },
+      { prompt: 'Um wie viel ist X größer als V? Gib die Differenz in Ziffern ein.', kind: 'number', answer: '5', hint: 'Setze die Werte ein und rechne 10 − 5.', explain: 'X − V heißt hier 10 − 5 = 5.' }
     ]
   },
   {
-    title: 'Bei den Vorratskörben', skill: 'Werte zusammenzählen', mark: 'VIII', tone: 'gold',
-    story: 'Obelix findet einen Korb mit dem Schild VIII. Er zählt acht Äpfel. Auf dem nächsten Korb steht XII. Diesmal sollst du die Menge vorhersagen.',
+    title: 'Der Vorratskeller', skill: 'Werte addieren und nachprüfen', mark: 'VIII', tone: 'gold', minutes: 10,
+    clue: { name: 'Blatt', roman: 'VII' },
+    story: 'Im Keller klebt eine zweite Spur unter einem Korb. Auf seinem Schild steht VIII. Obelix zählt acht Äpfel. „Endlich ein Rätsel, das man essen kann.“ Beim Nachbarkorb stimmt das Schild erst, wenn du dessen Inhalt richtig berechnest.',
     heading: 'Von links nach rechts addieren',
-    lesson: `<p>Stehen die Zeichen vom größten zum kleinsten Wert, zählst du ihre Werte zusammen. Gleich große Zeichen kannst du ebenfalls addieren.</p>
-      <div class="examples"><div class="example"><b>III</b> = 1 + 1 + 1 = 3</div><div class="example"><b>VIII</b> = 5 + 1 + 1 + 1 = 8</div><div class="example"><b>XII</b> = 10 + 1 + 1 = 12</div></div>
-      <p class="note">I und X stehen in unserer Schreibweise höchstens dreimal direkt hintereinander. Für 4 lernst du gleich ein neues Muster.</p>`,
+    lesson: `<p>Bei absteigend geordneten Zeichen addierst du die Werte. Gleiche Zeichen kannst du ebenfalls zusammenzählen.</p>
+      <div class="examples"><div class="example"><b>III</b> = 1 + 1 + 1 = 3</div><div class="example"><b>VIII</b> = 5 + 1 + 1 + 1 = 8</div><div class="example"><b>XIII</b> = 10 + 1 + 1 + 1 = 13</div></div>
+      <p class="note">I und X stehen in unserer Schreibweise höchstens dreimal direkt hintereinander.</p>`,
+    notes: [
+      'Schreibe die Additionsregel und die Wiederholungsregel für I und X ab. Notiere VIII mit seiner Rechnung.',
+      'Zerlege XXIII in Einzelwerte. Schreibe 16 und 27 mit römischen Zeichen.',
+      'Zähle die Äpfel aus den Körben VIII und XIII zusammen. Schreib die Summe erst mit Ziffern, dann römisch.'
+    ],
     questions: [
-      { prompt: 'Wie viele Äpfel passen zum Schild VII?', kind: 'number', answer: '7', hint: 'V ist 5. Addiere die beiden I.', explain: 'VII = 5 + 1 + 1 = 7.' },
-      { prompt: 'Welche Rechnung passt zu XIII?', options: ['10 + 3', '10 − 3', '5 + 3'], answer: '10 + 3', hint: 'X steht vor drei kleineren Zeichen. Was machst du mit ihren Werten?', explain: 'XIII = 10 + 1 + 1 + 1 = 13.' },
-      { prompt: 'Beschrifte einen Korb für 17 Äpfel mit römischen Zeichen.', kind: 'roman', answer: 'XVII', hint: 'Schreibe zuerst 10, dann 5 und dann zweimal 1.', explain: '17 = 10 + 5 + 1 + 1. Das ergibt XVII.' }
+      { prompt: 'Welcher Wert steht bei deiner Zerlegung von XXIII?', kind: 'number', answer: '23', hint: 'Addiere zwei X und drei I.', explain: 'XXIII = 10 + 10 + 1 + 1 + 1 = 23.' },
+      { prompt: 'Wie lautet 27 auf einem neuen Korbschild?', kind: 'roman', answer: 'XXVII', hint: 'Zerlege 27 in 20 + 5 + 2.', explain: 'XX + V + II ergibt XXVII.' },
+      { prompt: 'Wie viele Äpfel sind in den Körben VIII und XIII zusammen? Gib die Summe römisch ein.', kind: 'roman', answer: 'XXI', hint: 'Entziffere beide Schilder und addiere erst danach.', explain: '8 + 13 = 21. Der Wert 21 wird als XXI geschrieben.' }
     ]
   },
   {
-    title: 'An der Weggabelung', skill: 'IV und IX entschlüsseln', mark: 'IV', tone: 'clay',
-    story: 'An der Gabelung gibt es zwei Schilder, IV und VI. Obelix meint, die Buchstaben seien dieselben, also müssten beide Wege gleich lang sein. Asterix hält kurz inne. Welches Schild zeigt den kürzeren Weg?',
+    title: 'Die Weggabelung', skill: 'Abziehen, vergleichen und erklären', mark: 'IV', tone: 'clay', minutes: 12,
+    clue: { name: 'Schlüssel', roman: 'IX' },
+    story: 'Vor zwei schmalen Pfaden stecken die Schilder IV und VI. „Dieselben Buchstaben“, sagt Obelix und läuft los. Asterix hält ihn am Ärmel fest. Die Reihenfolge verrät, welcher Pfad kürzer ist.',
     heading: 'Die Reihenfolge entscheidet',
-    lesson: `<p>Steht I <strong>vor</strong> V oder X, ziehst du 1 vom größeren Wert ab. Diese Paare liest du als einen Block.</p>
+    lesson: `<p>Steht ein einzelnes I <strong>vor</strong> V oder X, ziehst du 1 vom größeren Wert ab. Lies das Paar als einen Block.</p>
       <div class="swap"><p><strong>Setz das I um.</strong> Welche Rechnung entsteht?</p>
         <div class="swap-options" role="group" aria-label="Position des Zeichens I"><button class="btn btn-outline" type="button" data-side="before" aria-pressed="true">I vor V</button><button class="btn btn-outline" type="button" data-side="after" aria-pressed="false">I nach V</button></div>
         <output id="swapResult" aria-live="polite">IV = 5 − 1 = 4</output></div>
-      <div class="examples"><div class="example"><b>IX</b> = 10 − 1 = 9<br><b>XI</b> = 10 + 1 = 11</div><div class="example"><b>XIV</b> = X + IV = 10 + 4 = 14</div></div>
-      <p class="note">Suche zuerst nach den Paaren IV und IX. Lies dann die übrigen Zeichen.</p>`,
+      <div class="examples"><div class="example"><b>IX</b> = 10 − 1 = 9<br><b>XI</b> = 10 + 1 = 11</div><div class="example"><b>XIV</b> = X + IV = 10 + (5 − 1) = 14</div></div>`,
+    notes: [
+      'Schreibe die Subtraktionsregel für I ab. Notiere IV, VI, IX und XI jeweils mit Rechnung und Wert.',
+      'Schreibe die Rechenwege für XXIV und XXVI auf. Markiere das Abziehpaar und berechne den Unterschied.',
+      'Begründe in einem Satz, warum IIX keine gültige Schreibweise für 8 ist. Notiere die richtige Schreibweise.'
+    ],
     questions: [
-      { prompt: 'Welches Schild zeigt den kürzeren Weg?', options: ['VI', 'IV', 'Beide sind gleich lang'], answer: 'IV', hint: 'Wo steht das I vor dem V?', explain: 'IV steht für 4. VI steht für 6.' },
-      { prompt: 'Wie liest du XIX?', kind: 'number', answer: '19', hint: 'Teile die Zahl in X und IX.', explain: 'X + IX = 10 + 9 = 19.' },
-      { prompt: 'Welche Schreibweise passt zur 9?', options: ['VIIII', 'XI', 'IX'], answer: 'IX', hint: 'Schreibe die 9 als 10 − 1.', explain: 'I vor X bedeutet 10 − 1. Deshalb ist IX die gesuchte Schreibweise.' }
+      { prompt: 'Welches Schild zeigt den kürzeren Pfad?', options: ['VI', 'IV', 'Beide sind gleich lang'], answer: 'IV', hint: 'Wo steht das I vor dem V?', explain: 'IV ist 4. VI ist 6.' },
+      { prompt: 'Wie viele Einheiten liegen zwischen XXIV und XXVI?', kind: 'number', answer: '2', hint: 'Ziehe den kleineren der beiden Werte aus deinem Heft vom größeren ab.', explain: 'XXVI = 26 und XXIV = 24. Die Differenz ist 2.' },
+      { prompt: 'Womit ersetzt du das fehlerhafte Schild IIX, wenn es 8 anzeigen soll?', kind: 'roman', answer: 'VIII', hint: 'Schreibe 8 als Summe aus 5 und drei Einern.', explain: 'Vor X darf nur ein I abgezogen werden. 8 = 5 + 1 + 1 + 1, also VIII.' },
+      { prompt: 'Schreibe 29 römisch.', kind: 'roman', answer: 'XXIX', hint: 'Schreibe zuerst 20 und danach den Block für 9.', explain: '29 = 20 + 9. XX und IX ergeben XXIX.' }
     ]
   },
   {
-    title: 'In der Werkstatt', skill: 'Große Zahlen lesen und bauen', mark: 'XL', tone: 'blue',
-    story: 'In der Werkstatt liegen vier weitere Stempel. Obelix greift nach dem M. Asterix hält ihm das Schild mit den Werten hin. Für den nächsten Hinweis brauchen die beiden Hunderter, Zehner und Einer.',
-    heading: 'In Blöcken denken',
-    lesson: `<p>Mit diesen vier Grundzeichen kannst du größere Zahlen schreiben.</p>
+    title: 'Die Werkstatt', skill: 'Bis zu den Tausendern zerlegen', mark: 'XL', tone: 'blue', minutes: 14,
+    clue: { name: 'Krug', roman: 'CMIV' },
+    story: 'Das nächste Fundstück steckt in einer Tonform. Daneben liegen vier neue Stempel und mehrere beschriftete Schubladen. Asterix liest die Anweisung: „Hunderter, Zehner, Einer. Wer sie trennt, findet das richtige Fach.“',
+    heading: 'Große Zahlen in Blöcken lesen',
+    lesson: `<p>Diese vier Grundzeichen ergänzen deine Tabelle.</p>
       <div class="symbols" aria-label="Weitere Grundzeichen">${symbolCards(['L', 'C', 'D', 'M'])}</div>
       <table class="rule-table"><thead><tr><th scope="col">Paar</th><th scope="col">Rechnung</th></tr></thead><tbody><tr><td>XL</td><td>50 − 10 = 40</td></tr><tr><td>XC</td><td>100 − 10 = 90</td></tr><tr><td>CD</td><td>500 − 100 = 400</td></tr><tr><td>CM</td><td>1000 − 100 = 900</td></tr></tbody></table>
-      <p>Zerlege beim Schreiben in Tausender, Hunderter, Zehner und Einer. Lass Stellen mit einer 0 aus.</p>
-      <div class="examples"><div class="example">249 = 200 + 40 + 9 → <b>CC · XL · IX</b> → <b>CCXLIX</b></div><div class="example">2026 = 2000 + 20 + 6 → <b>MMXXVI</b></div></div>`,
+      <p>Zerlege beim Schreiben in Tausender, Hunderter, Zehner und Einer. Lass Stellen mit einer 0 aus. Beim Lesen erkennst du die Abziehpaare und addierst die Werte der Blöcke.</p>
+      <div class="example">249 = 200 + 40 + 9 → <b>CC · XL · IX</b> → <b>CCXLIX</b></div>`,
+    notes: [
+      'Ergänze deine Zeichentabelle um L, C, D und M. Schreibe alle sechs Abziehpaare mit ihren Werten auf.',
+      'Notiere die Regel zum Zerlegen. Zeige am Beispiel 249, wie aus den Teilwerten eine römische Zahl wird.',
+      'Schreibe 404 und 944 römisch. Lies MMXLIX und markiere bei allen drei Zahlen die Blöcke.'
+    ],
     questions: [
-      { prompt: 'Welchen Wert hat der Block XC?', options: ['40', '90', '110'], answer: '90', hint: 'X vor C. Ziehe 10 von 100 ab.', explain: 'XC = 100 − 10 = 90. CX wäre 110.' },
-      { prompt: 'Lies die Zahl CXLIV und schreibe sie mit unseren Ziffern.', kind: 'number', answer: '144', hint: 'Teile die Zahl in C, XL und IV.', explain: 'C + XL + IV = 100 + 40 + 4 = 144.' },
-      { prompt: 'Setze 404 aus römischen Zeichen zusammen.', kind: 'roman', answer: 'CDIV', hint: '404 = 400 + 4. Für die Zehner brauchst du kein Zeichen.', explain: '400 ist CD und 4 ist IV. Zusammen ergibt das CDIV.' }
+      { prompt: 'Welche römische Aufschrift gehört zur Schublade 404?', kind: 'roman', answer: 'CDIV', hint: 'Es gibt einen Hunderterblock und einen Einerblock. Lass den Zehner aus.', explain: '404 = 400 + 4, also CD + IV = CDIV.' },
+      { prompt: 'Auf dem nächsten Fach muss 944 stehen. Setze die Aufschrift zusammen.', kind: 'roman', answer: 'CMXLIV', hint: 'Die Hunderter, Zehner und Einer ergeben jeweils ein Abziehpaar.', explain: '944 = 900 + 40 + 4. CM + XL + IV ergibt CMXLIV.' },
+      { prompt: 'In welchem Fach steckt MMXLIX? Gib den Wert mit Ziffern ein.', kind: 'number', answer: '2049', hint: 'Zerlege in MM, XL und IX.', explain: '2000 + 40 + 9 = 2049.' },
+      { prompt: 'Ändere CMXLIV von 944 auf 994. Wie lautet die neue römische Zahl?', kind: 'roman', answer: 'CMXCIV', hint: 'Welcher der drei Blöcke ändert sich, wenn aus 40 jetzt 90 wird?', explain: 'Ersetze XL durch XC. CM und IV bleiben stehen. So wird daraus CMXCIV.' }
     ]
   },
   {
-    title: 'Auf dem Marktplatz', skill: 'Schreibfehler finden und erklären', mark: 'IX?', tone: 'violet',
-    story: 'Auf dem Markt sind ein paar Schilder durcheinandergeraten. „Ich habe sie so geschrieben, wie es am schnellsten ging“, sagt Obelix. Der Händler gibt den letzten Hinweis erst heraus, wenn die Schilder stimmen.',
-    heading: 'Der Schilder-Check',
+    title: 'Das Archiv', skill: 'Fehler begründen und mit Zahlen rechnen', mark: 'IIC?', tone: 'violet', minutes: 16,
+    clue: { name: 'Stern', roman: 'LXXXVI' },
+    story: 'Im Archiv hat jemand dieselbe Schublade mit mehreren Schildern beschriftet. „Vielleicht ist eines die Abkürzung?“, fragt Obelix. Asterix findet am Rand der Liste einen Hinweis: Ein echtes Schild hält sich an die Schreibregeln.',
+    heading: 'Echte Schilder erkennen',
     lesson: `<p>In der Schreibweise, die du hier übst, stehen <b>I, X, C und M</b> höchstens dreimal direkt hintereinander. <b>V, L und D</b> kommen jeweils höchstens einmal in einer Zahl vor.</p>
-      <p>Abziehen darfst du in genau diesen Paaren.</p>
-      <div class="examples"><div class="example"><b>IV · IX</b> für 4 und 9<br><b>XL · XC</b> für 40 und 90<br><b>CD · CM</b> für 400 und 900</div></div>
-      <p class="note">Prüfe bei einer Idee wie IL für 49 zuerst, ob das Paar auf der Liste steht. Zerlege dann 49 in 40 + 9.</p>`,
+      <p>Als Abziehpaare sind <b>IV, IX, XL, XC, CD und CM</b> möglich. Innerhalb eines Paars ziehst du genau ein Zeichen ab.</p>
+      <div class="example"><b>XXXX</b> wird zu <b>XL</b>. Vier X hintereinander passen hier nicht zur Wiederholungsregel.</div>
+      <p>Zum Rechnen übersetzt du zuerst beide Zahlen. Erst dann addierst, subtrahierst oder vergleichst du.</p>`,
+    notes: [
+      'Schreibe die Regeln zum Wiederholen und Abziehen in eigenen Worten auf.',
+      'Korrigiere IIII für 4, IL für 49, IIC für 98 und XM für 990. Begründe zwei Korrekturen vollständig.',
+      'Vergleiche CMXLIV und CMXCIV. Berechne danach die Differenz MMVI − MCMXCIV. Schreibe den Rechenweg und das Ergebnis in beiden Schreibweisen auf.'
+    ],
     questions: [
-      { prompt: 'Warum braucht IIII auf unserem Marktschild eine Korrektur?', options: ['I darf höchstens dreimal direkt hintereinander stehen.', 'I darf nur am Anfang stehen.', 'Vier I haben den Wert 5.'], answer: 'I darf höchstens dreimal direkt hintereinander stehen.', hint: 'Zähle, wie oft das Zeichen I ohne Unterbrechung vorkommt.', explain: 'Hier steht I viermal direkt hintereinander. Für 4 verwenden wir IV.' },
-      { prompt: 'Obelix schreibt IL für 49. Wie lautet die passende Schreibweise?', kind: 'roman', answer: 'XLIX', hint: 'Schreibe zuerst XL für 40. Hänge das Paar für 9 an.', explain: '49 = 40 + 9, also XLIX. I darf nur vor V oder X abgezogen werden.' },
-      { prompt: 'Welches Schild zeigt 10 in der passenden Schreibweise?', options: ['VV', 'X', 'IIX'], answer: 'X', hint: 'V kommt höchstens einmal vor. Vor X darfst du nur ein I abziehen.', explain: 'X hat als einzelnes Grundzeichen den Wert 10.' }
+      { prompt: 'Wie muss das Schild für 49 lauten, das hier fälschlich IL zeigt?', kind: 'roman', answer: 'XLIX', hint: 'Nutze je einen Block für 40 und für 9.', explain: '49 = 40 + 9 = XL + IX. IL steht nicht auf der Liste der Abziehpaare.' },
+      { prompt: 'Jemand wollte 98 mit IIC schreiben. Korrigiere das Schild.', kind: 'roman', answer: 'XCVIII', hint: 'Schreibe 98 als 90 + 8.', explain: '98 = 90 + 5 + 1 + 1 + 1. Das ergibt XCVIII.' },
+      { prompt: 'Welche Schreibweise ersetzt das falsche Schild XM für 990?', kind: 'roman', answer: 'CMXC', hint: 'Zerlege 990 in 900 und 90.', explain: 'CM + XC = 900 + 90 = 990. X darf nicht direkt vor M abgezogen werden.' },
+      { prompt: 'Um wie viel ist CMXCIV größer als CMXLIV? Antworte in Ziffern.', kind: 'number', answer: '50', hint: 'Die Hunderter und Einer sind gleich. Vergleiche XC und XL.', explain: '994 − 944 = 50.' },
+      { prompt: 'Lies MMVI und MCMXCIV, ziehe die zweite Zahl von der ersten ab und gib das Ergebnis römisch ein.', kind: 'roman', answer: 'XII', hint: 'Die beiden Zahlen liegen auf verschiedenen Seiten von 2000. Wie weit liegt jede von 2000 entfernt?', explain: 'MMVI = 2006 und MCMXCIV = 1994. 2006 − 1994 = 12 = XII.' }
     ]
   },
   {
-    title: 'An der Vorratskammer', skill: 'Den Abschlusscode knacken', mark: 'XLII', tone: 'dark',
-    story: 'Vor der Kammer liegen drei letzte Anweisungen. Eine verlangt Ziffern, eine verlangt römische Zeichen und eine verlangt eine Entscheidung. „Der Riegel kann mehr Mathe als ich“, murmelt Obelix.',
-    heading: 'Drei Prüfungen für den Riegel',
-    lesson: `<p>Für den Code brauchst du alle drei Schritte aus dem Lernpfad.</p>
-      <div class="examples"><div class="example"><strong>Lesen.</strong> Suche zuerst nach Abziehpaaren.</div><div class="example"><strong>Schreiben.</strong> Zerlege die Zahl in Stellenwerte.</div><div class="example"><strong>Vergleichen.</strong> Berechne beide Werte. Dann entscheide.</div></div>
-      <p class="note">Du kannst den Spickzettel oben jederzeit öffnen.</p>`,
+    title: 'Die verschlossene Truhe', skill: 'Spuren ordnen und den Code ableiten', mark: '● ● ●', tone: 'dark', minutes: 14,
+    story: 'In den Deckel sind fünf Mulden geschnitzt. „Wir haben fünf Fundstücke“, sagt Asterix. „Aber die Reihenfolge fehlt.“ Obelix bemerkt winzige Buchstaben am Rand des Schlosses. Zum Glück steht alles, was ihr bisher gefunden habt, in deinem Heft.',
+    heading: 'Die Inschrift am Schloss',
+    lesson: `<div class="lock-note">
+      <ol><li>Der Stern liegt genau in der Mitte.</li><li>Die Fackel liegt unmittelbar rechts vom Stern.</li><li>Das Blatt liegt unmittelbar links vom Krug.</li></ol></div>
+      <p>Ordne zuerst die Bildzeichen in die fünf Mulden. Jede Mulde braucht anschließend genau <strong>eine Ziffer</strong>. Lies dafür die römische Zahl auf dem passenden Fundstück und nimm die <strong>Einerziffer in der Dezimalschreibweise</strong>.</p>
+      <div class="example">Muster: <b>XXII</b> hat den Wert 22 und liefert die Ziffer 2.</div>`,
+    notes: [
+      'Zeichne fünf Felder in einer Reihe. Setze die Bildzeichen mithilfe der Inschrift ein. Erkläre in einem Satz, warum das letzte Zeichen nur an diese Stelle passt.',
+      'Notiere unter jedem Feld die römische Zahl, ihren Wert in Ziffern und die Einerziffer.',
+      'Schreibe den fünfstelligen Code auf. Als Probe vor dem Öffnen addiere die zwei größten Fundstückwerte.'
+    ],
     questions: [
-      { prompt: 'Erster Riegel: Wie lautet XLII in Ziffern?', kind: 'number', answer: '42', hint: 'XL hat den Wert 40. Addiere die beiden übrigen I.', explain: 'XL + II = 40 + 2 = 42.' },
-      { prompt: 'Zweiter Riegel: Schreibe 19 in römischen Zeichen.', kind: 'roman', answer: 'XIX', hint: 'Schreibe erst den Zehner, dann den Block für 9.', explain: '19 = 10 + 9, also X + IX = XIX.' },
-      { prompt: 'Dritter Riegel: Welche Zahl ist größer, XIV oder XVI?', options: ['XIV', 'XVI', 'Sie sind gleich groß'], answer: 'XVI', hint: 'XIV enthält ein Abziehpaar. Was steht hinter X in XVI?', explain: 'XIV ist 14 und XVI ist 16. Deshalb ist XVI größer.' }
+      { prompt: 'Welches Bildzeichen gehört in die letzte Mulde ganz rechts?', options: ['Der Krug', 'Die Fackel', 'Der Schlüssel', 'Das Blatt'], answer: 'Der Schlüssel', hint: 'Stern und Fackel belegen 3 und 4. Wo passen zwei freie Plätze direkt nebeneinander?', explain: 'Blatt und Krug belegen 1 und 2. Stern und Fackel liegen auf 3 und 4. Damit bleibt 5 für den Schlüssel frei.' },
+      { prompt: 'Zuerst die Probe. Addiere die beiden größten Fundstückwerte und gib die Summe römisch ein.', kind: 'roman', answer: 'CMXC', hint: 'Vergleiche die Werte in deinem Heft. Die Summe besteht aus einem Hunderter- und einem Zehnerblock.', explain: '904 + 86 = 990. 990 = 900 + 90 und wird als CMXC geschrieben.' },
+      { prompt: 'Das Schloss wartet. Gib den fünfstelligen Code ein.', kind: 'code', answer: '74659', hint: 'Prüfe die Reihenfolge im Heft. Von 904 übernimmt das Schloss nur die letzte Ziffer, also 4.', explain: 'Blatt, Krug, Stern, Fackel, Schlüssel liefern aus 7, 904, 86, 5 und 9 die Ziffern 7, 4, 6, 5 und 9.' }
     ]
   }
 ];
 
 const $ = id => document.getElementById(id);
-const storageKey = 'roemische-zahlen-lernweg-v1';
+const storageKey = 'roemische-zahlen-escape-v2';
 let storageAvailable = true;
 let progress = loadProgress();
 
@@ -345,15 +438,18 @@ function symbolCards(keys) {
 }
 
 function loadProgress() {
-  let saved;
-  try { saved = localStorage.getItem(storageKey); }
-  catch { storageAvailable = false; }
   let stored;
-  try { stored = JSON.parse(saved); }
-  catch { /* Start with an empty trail if the saved record is unreadable. */ }
+  try { stored = JSON.parse(localStorage.getItem(storageKey)); }
+  catch (error) {
+    if (!(error instanceof SyntaxError)) storageAvailable = false;
+  }
+  let unlocked = true;
   return stations.map((station, index) => {
-    const count = stored?.[index];
-    return Number.isInteger(count) && count >= 0 && count <= station.questions.length ? count : 0;
+    const written = unlocked && stored?.[index]?.written === true;
+    const saved = stored?.[index]?.answered;
+    const answered = written && Number.isInteger(saved) && saved >= 0 && saved <= station.questions.length ? saved : 0;
+    unlocked = answered === station.questions.length;
+    return { written, answered };
   });
 }
 
@@ -362,12 +458,19 @@ function saveProgress() {
   catch { storageAvailable = false; }
 }
 
-function isComplete(index) { return progress[index] === stations[index].questions.length; }
+function isComplete(index) { return progress[index].answered === stations[index].questions.length; }
 function doneCount() { return stations.filter((_, index) => isComplete(index)).length; }
 function nextStation() { return stations.findIndex((_, index) => !isComplete(index)); }
+function canEnter(index) { return index === 0 || isComplete(index - 1); }
 function goTo(hash) {
   if (location.hash === hash) renderLocation();
   else location.hash = hash;
+}
+
+function clueCards() {
+  return stations.filter(station => station.clue).map(({ clue }, index) => isComplete(index)
+    ? `<div class="clue"><span>${clue.name}</span><b>${clue.roman}</b></div>`
+    : `<div class="clue missing"><span>Fundstück ${index + 1}</span><b aria-label="Noch nicht gefunden">?</b></div>`).join('');
 }
 
 function renderStatus() {
@@ -375,25 +478,28 @@ function renderStatus() {
   $('progressText').textContent = `${completed} von ${stations.length} gelöst`;
   $('progressPips').innerHTML = stations.map((_, index) => `<span class="${isComplete(index) ? 'filled' : ''}"></span>`).join('');
   $('routeProgress').textContent = completed
-    ? `${completed} von ${stations.length} Stationen gelöst. Du kannst jede Station erneut öffnen.`
-    : 'Kurze Erklärungen, kleine Rätsel und ein Code fürs Finale.';
+    ? `${completed} von ${stations.length} Rätselräumen gelöst. Deine Fundstücke stehen unten.`
+    : 'Halte deine Spuren im Heft fest. In den ersten fünf Räumen findest du je einen Teil des Codes.';
+  $('clueCount').textContent = `${Math.min(completed, stations.length - 1)} von ${stations.length - 1} gefunden`;
+  $('clueBoard').innerHTML = clueCards();
   $('saveInfo').textContent = storageAvailable ? 'Dein Fortschritt bleibt in diesem Browser.' : 'Dein Fortschritt bleibt bis zum Neuladen oder Schließen dieser Seite erhalten.';
-  $('openReset').hidden = !progress.some(Boolean);
-  if ($('lessonProgress')) $('lessonProgress').textContent = `${completed} von ${stations.length} Stationen gelöst`;
+  $('openReset').hidden = !progress.some(step => step.written);
+  if ($('lessonProgress')) $('lessonProgress').textContent = `${completed} von ${stations.length} Räumen gelöst`;
 }
 
 function renderHome(focusId) {
   $('home').hidden = false;
   $('lesson').hidden = true;
   const next = nextStation();
-  $('startPath').innerHTML = `${next === -1 ? 'Zum Finale' : progress.some(Boolean) ? 'Spur weiterverfolgen' : 'Spur aufnehmen'} <span aria-hidden="true">→</span>`;
+  $('startPath').innerHTML = `${next === -1 ? 'Zum Abschluss' : progress.some(step => step.written) ? 'Spur weiterverfolgen' : 'Spur aufnehmen'} <span aria-hidden="true">→</span>`;
   $('finish').hidden = next !== -1;
   $('stationGrid').innerHTML = stations.map((item, index) => {
-    const status = isComplete(index) ? ' · gelöst' : progress[index] ? ' · begonnen' : '';
-    return `<button type="button" class="station-card${index === next ? ' current' : ''}" data-tone="${item.tone}" data-station="${index}">
+    const locked = !canEnter(index);
+    const status = locked ? ' · verschlossen' : isComplete(index) ? ' · gelöst' : progress[index].written ? ' · begonnen' : '';
+    return `<button type="button" class="station-card${index === next ? ' current' : ''}${locked ? ' locked' : ''}" data-tone="${item.tone}" data-station="${index}" ${locked ? 'disabled' : ''}>
       <span class="tile" aria-hidden="true">${item.mark}</span>
-      <span><span class="card-step">Station ${index + 1}${status}</span><span class="card-name">${item.title}</span><span class="card-skill">${item.skill}</span></span>
-      <span class="card-arrow" aria-hidden="true">${isComplete(index) ? '✓' : '→'}</span>
+      <span><span class="card-step">Station ${index + 1} · ${item.minutes} Min.${status}</span><span class="card-name">${item.title}</span><span class="card-skill">${item.skill}</span></span>
+      <span class="card-arrow" aria-hidden="true">${locked ? '·' : isComplete(index) ? '✓' : '→'}</span>
     </button>`;
   }).join('');
   if (focusId) focusAndScroll($(focusId));
@@ -401,17 +507,24 @@ function renderHome(focusId) {
 
 function renderLesson(index) {
   const station = stations[index];
+  const finalRoom = index === stations.length - 1;
   $('home').hidden = true;
   $('lesson').hidden = false;
-  $('lesson').innerHTML = `<nav class="lesson-nav" aria-label="Lernpfad"><a class="btn btn-subtle" href="#route">← Dorfkarte</a><span id="lessonProgress">${doneCount()} von ${stations.length} Stationen gelöst</span></nav>
-    <header class="lesson-banner"><div><p class="label">Station ${index + 1} von ${stations.length}</p><h1 id="lessonTitle" tabindex="-1">${station.title}</h1><p class="story">${station.story}</p></div><span class="lesson-emblem" aria-hidden="true">${station.mark}</span></header>
-    <div class="lesson-grid"><section class="panel explanation" aria-labelledby="explanationTitle"><p class="label">Entdecken</p><h2 id="explanationTitle">${station.heading}</h2>${station.lesson}</section>
-    <section class="panel" id="practice" aria-labelledby="practiceTitle"></section></div>`;
+  $('lesson').innerHTML = `<nav class="lesson-nav" aria-label="Lernpfad"><a class="btn btn-subtle" href="#route">← Dorfkarte</a><span id="lessonProgress">${doneCount()} von ${stations.length} Räumen gelöst</span></nav>
+    <header class="lesson-banner${finalRoom ? ' finale' : ''}"><div><p class="label">Station ${index + 1} von ${stations.length} · ${station.minutes} Minuten</p><h1 id="lessonTitle" tabindex="-1">${station.title}</h1><p class="story">${station.story}</p></div><span class="lesson-emblem" aria-hidden="true">${station.mark}</span></header>
+    <div class="lesson-grid"><section class="panel explanation" aria-labelledby="explanationTitle"><p class="label">Entdecken</p><h2 id="explanationTitle">${station.heading}</h2>${station.lesson}
+    ${finalRoom ? `<div class="clue-board"><div class="clue-head"><h3>Deine Fundstücke</h3></div><div class="clues">${clueCards()}</div></div>` : ''}
+    <section class="notebook" aria-labelledby="notebookTitle"><h3 id="notebookTitle">Ins Heft</h3>
+    ${index === 0 ? '<p>Falls du es noch nicht gemacht hast, schreibe die Überschrift ab und lege eine Fundstück-Tabelle mit den Spalten Bildzeichen, römische Zahl und Wert an.</p>' : ''}
+    <ol>${station.notes.map(note => `<li>${note}</li>`).join('')}</ol>
+    <div id="notebookGate"></div></section></section>
+    <section class="panel practice" id="practice" aria-labelledby="practiceTitle"></section></div>`;
   const swapButtons = $('lesson').querySelectorAll('[data-side]');
   swapButtons.forEach(button => button.addEventListener('click', () => {
     swapButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
     $('swapResult').textContent = button.dataset.side === 'before' ? 'IV = 5 − 1 = 4' : 'VI = 5 + 1 = 6';
   }));
+  renderNotebookGate(index);
   renderPractice(index);
   $('lessonTitle').focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -422,16 +535,43 @@ function focusAndScroll(element) {
   element.scrollIntoView({ block: 'nearest' });
 }
 
+function renderNotebookGate(index) {
+  const gate = $('notebookGate');
+  if (progress[index].written) {
+    gate.innerHTML = '<p><strong>✓ Heftauftrag erledigt</strong></p>';
+    return;
+  }
+  gate.innerHTML = `<form id="notebookForm">
+    <label class="notebook-check"><input id="notebookWritten" type="checkbox" required> Ich habe alle Aufträge dieser Station ins Heft geschrieben.</label>
+    <div class="actions"><button type="submit" class="btn btn-primary">Rätsel öffnen</button></div></form>`;
+  $('notebookForm').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!$('notebookWritten').checked) return;
+    progress[index].written = true;
+    saveProgress();
+    renderStatus();
+    renderNotebookGate(index);
+    renderPractice(index, true);
+  });
+}
+
 function renderPractice(index, focus = false) {
   const station = stations[index];
-  const step = progress[index];
+  const practice = $('practice');
+  if (!progress[index].written) {
+    practice.innerHTML = `<p class="label">Rätselraum</p><h2 id="practiceTitle">Das Rätsel ist verschlossen</h2>
+      <p>Schreibe zuerst die Regeln, Zahlen und Rechnungen ins Heft. Danach kannst du hier mit deinem Heft weiterknobeln.</p>
+      <button class="btn btn-outline" type="button" id="goToNotes">Zum Heftauftrag</button>`;
+    $('goToNotes').addEventListener('click', () => focusAndScroll($('notebookWritten')));
+    return;
+  }
   if (isComplete(index)) {
-    const next = nextStation();
-    const target = next === -1 ? '#finale' : `#station-${next + 1}`;
-    $('practice').innerHTML = `<p class="label">Station geschafft</p><h2 id="practiceTitle" tabindex="-1">${next === -1 ? 'Die Kammer ist offen!' : 'Hinweis gesichert!'}</h2>
-      <p>${next === -1 ? 'Du hast alle sechs Stationen gelöst.' : `Du hast alle ${station.questions.length} Aufgaben dieser Station gelöst.`}</p>
-      <div class="actions"><a class="btn btn-primary" href="${target}">${next === -1 ? 'Zum Finale' : 'Spur weiterverfolgen'} <span aria-hidden="true">→</span></a>
-      <button type="button" class="btn btn-outline" id="reviewPractice" aria-expanded="false" aria-controls="reviewAnswers">Antworten ansehen</button></div><div id="reviewAnswers" hidden></div>`;
+    const clue = station.clue;
+    const target = clue ? `#station-${index + 2}` : '#finale';
+    practice.innerHTML = `<p class="label">Raum gelöst</p><h2 id="practiceTitle" tabindex="-1">${clue ? 'Ein Fundstück!' : 'Das Schloss klickt!'}</h2>
+      ${clue ? `<div class="seal"><p><strong>${clue.name} · ${clue.roman}</strong></p><p>Ergänze das Bildzeichen, die römische Zahl und ihren Wert in deiner Fundstück-Tabelle im Heft.</p></div>` : '<p>Die Karte zum Festmahl liegt unter dem Deckel. In deinem Heft steht, wie du den Code geknackt hast.</p>'}
+      <div class="actions"><a class="btn btn-primary" href="${target}">${clue ? 'Fundstück notiert – weiter' : 'Zum Abschluss'} <span aria-hidden="true">→</span></a>
+      <button type="button" class="btn btn-outline" id="reviewPractice" aria-expanded="false" aria-controls="reviewAnswers">Lösungswege ansehen</button></div><div id="reviewAnswers" hidden></div>`;
     $('reviewPractice').addEventListener('click', () => {
       const review = $('reviewAnswers');
       if (review.hidden && !review.hasChildNodes()) {
@@ -439,14 +579,16 @@ function renderPractice(index, focus = false) {
       }
       review.hidden = !review.hidden;
       $('reviewPractice').setAttribute('aria-expanded', String(!review.hidden));
-      $('reviewPractice').textContent = review.hidden ? 'Antworten ansehen' : 'Antworten ausblenden';
+      $('reviewPractice').textContent = review.hidden ? 'Lösungswege ansehen' : 'Lösungswege ausblenden';
     });
     if (focus) focusAndScroll($('practiceTitle'));
     return;
   }
 
+  const step = progress[index].answered;
   const question = station.questions[step];
   const isRoman = question.kind === 'roman';
+  const isCode = question.kind === 'code';
   let questionFields;
   if (question.options) {
     questionFields = `<fieldset><legend class="prompt">${question.prompt}</legend><div class="choices">
@@ -454,15 +596,15 @@ function renderPractice(index, focus = false) {
       </div></fieldset>`;
   } else {
     questionFields = `<label class="prompt" for="answer">${question.prompt}</label>
-      <input class="answer" id="answer" name="antwort" type="text" inputmode="${isRoman ? 'text' : 'numeric'}" maxlength="${isRoman ? 20 : 8}" autocomplete="off" ${isRoman ? 'autocapitalize="characters" spellcheck="false"' : ''}>
+      <input class="answer${isCode ? ' code' : ''}" id="answer" name="antwort" type="text" inputmode="${isRoman ? 'text' : 'numeric'}" maxlength="${isRoman ? 20 : isCode ? 5 : 8}" autocomplete="off" ${isRoman ? 'autocapitalize="characters" spellcheck="false"' : ''}>
       ${isRoman ? `<div class="symbol-buttons" role="group" aria-label="Römische Zeichen einsetzen">${Object.keys(symbols).map(key => `<button class="btn btn-outline" type="button" data-symbol="${key}" aria-label="${key} anhängen">${key}</button>`).join('')}<button class="btn btn-outline" type="button" id="eraseSymbol" aria-label="Letztes Zeichen löschen">⌫</button></div>` : ''}`;
   }
-  $('practice').innerHTML = `<div class="question-head"><p class="label">Ausprobieren</p><span class="count">Aufgabe ${step + 1} von ${station.questions.length}</span></div>
-    <h2 id="practiceTitle" tabindex="-1">${index === stations.length - 1 ? 'Gib den Code ein' : 'Du bist dran'}</h2>
+  practice.innerHTML = `<div class="question-head"><p class="label">Rätselraum</p><span class="count">Aufgabe ${step + 1} von ${station.questions.length}</span></div>
+    <h2 id="practiceTitle" tabindex="-1">${isCode ? 'Der letzte Riegel' : 'Prüfe deine Spur'}</h2>
     <form class="question-form" id="exerciseForm" novalidate>${questionFields}
       <details class="hint"><summary>Tipp anzeigen</summary><p>${question.hint}</p></details>
       <div class="feedback" id="feedback" role="status" aria-atomic="true"></div>
-      <div class="actions"><button type="submit" class="btn btn-primary" id="checkAnswer">Antwort prüfen</button><button type="button" class="btn btn-primary" id="nextQuestion" hidden>${step === station.questions.length - 1 ? 'Station abschließen' : 'Nächste Aufgabe'} <span aria-hidden="true">→</span></button></div>
+      <div class="actions"><button type="submit" class="btn btn-primary" id="checkAnswer">${isCode ? 'Schloss öffnen' : 'Antwort prüfen'}</button><button type="button" class="btn btn-primary" id="nextQuestion" hidden>${isCode ? 'Truhe ansehen' : step === station.questions.length - 1 ? 'Fundstück ansehen' : 'Nächstes Rätsel'} <span aria-hidden="true">→</span></button></div>
     </form>`;
 
   const form = $('exerciseForm');
@@ -479,21 +621,22 @@ function renderPractice(index, focus = false) {
     const selected = form.querySelector('input:checked');
     const raw = answerField ? answerField.value.trim() : selected ? question.options[Number(selected.value)] : '';
     const answer = isRoman ? raw.toUpperCase().replace(/\s/g, '') : raw;
-    const validNumber = question.kind === 'number' && /^\d+$/.test(answer);
-    const correct = validNumber ? Number(answer) === Number(question.answer) : answer === question.answer;
+    const digits = /^\d+$/.test(answer);
+    const correct = question.kind === 'number' ? digits && Number(answer) === Number(question.answer) : answer === question.answer;
     const feedback = $('feedback');
     feedback.dataset.result = correct ? 'correct' : 'retry';
     if (!correct) {
-      let message = question.hint;
-      if (!answer) message = 'Wähle eine Antwort aus oder trage sie ein.';
-      else if (question.kind === 'number' && !validNumber) message = 'Gib die Zahl mit Ziffern ein.';
+      let message = 'Prüfe deinen Weg im Heft. Bei Bedarf hilft dir der Tipp.';
+      if (!answer) message = question.options ? 'Wähle eine Antwort aus.' : 'Trage eine Antwort ein.';
+      else if (isCode) message = /^\d{5}$/.test(answer) ? 'Der Riegel bewegt sich noch nicht. Prüfe Reihenfolge und Einerziffern.' : 'Das Schloss braucht genau fünf Ziffern.';
+      else if (question.kind === 'number' && !digits) message = 'Gib die Zahl mit Ziffern ein.';
       else if (isRoman && !/^[IVXLCDM]+$/.test(answer)) message = 'Verwende die römischen Zeichen auf den Tasten.';
-      feedback.textContent = answer ? `Noch nicht ganz. ${message}` : message;
+      feedback.textContent = message;
       return;
     }
     feedback.textContent = `Richtig! ${question.explain}`;
     form.dataset.solved = 'true';
-    progress[index] = step + 1;
+    progress[index].answered = step + 1;
     saveProgress();
     renderStatus();
     if (answerField) answerField.readOnly = true;
@@ -511,7 +654,13 @@ function renderLocation({ initial = false } = {}) {
   const match = /^#station-([1-6])$/.exec(hash);
   renderStatus();
   if (match) {
-    renderLesson(Number(match[1]) - 1);
+    const index = Number(match[1]) - 1;
+    if (canEnter(index)) {
+      renderLesson(index);
+    } else {
+      renderHome('routeTitle');
+      $('routeProgress').textContent = 'Dieser Raum ist noch verschlossen. Löse zuerst die Stationen davor.';
+    }
     return;
   }
   const focusId = hash === '#finale' && nextStation() < 0 ? 'finishTitle' : hash === '#route' || hash === '#finale' ? 'routeTitle' : initial ? null : 'pageTitle';
@@ -523,17 +672,23 @@ document.querySelector('.skip').addEventListener('click', event => {
   focusAndScroll($('inhalt'));
 });
 $('referenceSymbols').innerHTML = symbolCards(Object.keys(symbols));
+$('scheduleRows').innerHTML = [
+  ['Einstieg und Heft vorbereiten', openingMinutes],
+  ...stations.map((station, index) => [`${index + 1} · ${station.title}`, station.minutes]),
+  ['Abschluss und Austausch', closingMinutes]
+].map(([name, time]) => `<tr><td>${name}</td><td>${time} Min.</td></tr>`).join('');
 $('openReference').addEventListener('click', () => $('reference').showModal());
+$('openSchedule').addEventListener('click', () => $('schedule').showModal());
 $('openReset').addEventListener('click', () => { $('reset').returnValue = ''; $('reset').showModal(); });
 $('reset').addEventListener('close', () => {
   if ($('reset').returnValue !== 'reset') return;
-  progress = stations.map(() => 0);
+  progress = stations.map(() => ({ written: false, answered: 0 }));
   saveProgress();
   goTo('#route');
 });
 $('stationGrid').addEventListener('click', event => {
   const button = event.target.closest('[data-station]');
-  if (button) goTo(`#station-${Number(button.dataset.station) + 1}`);
+  if (button && !button.disabled) goTo(`#station-${Number(button.dataset.station) + 1}`);
 });
 $('startPath').addEventListener('click', () => {
   const index = nextStation();
