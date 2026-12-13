@@ -173,9 +173,25 @@ fieldset legend { padding: 0; }
 .clue span { font-size: .82rem; font-weight: 750; }
 .notebook { background: #fff3d4; border: 1px solid #d5bd85; border-radius: 12px; padding: 13px 15px; margin-top: 18px; }
 .notebook h3 { margin: 0; font-size: 1.13rem; }
-.notebook ol { margin: 8px 0; padding-left: 1.35em; line-height: 1.55; }
-.notebook li + li { margin-top: 5px; }
 .notebook p { margin: 8px 0 0; }
+.notes-step { margin-top: 15px; }
+.notes-step h4 { margin: 0; font-size: 1rem; }
+.copy-sheet, .fill-sheet {
+  border: 1px solid #d5bd85;
+  border-radius: 9px;
+  background: #fffdf6;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.copy-sheet p:first-child, .fill-sheet p:first-child { margin-top: 0; }
+.copy-title { font-size: 1.17rem; font-weight: 850; }
+.copy-rule { font-weight: 800; }
+.copy-sheet .rules-title { margin-top: 14px; }
+.notebook-table { border-collapse: collapse; width: 100%; margin-top: 8px; line-height: 1.35; }
+.notebook-table th, .notebook-table td { border: 1px solid #b2a581; padding: 5px; text-align: left; }
+.notebook-table th { background: #f0ead5; font-weight: 750; }
+.notebook-table.compact { font-size: .83rem; overflow-wrap: anywhere; }
+.fill-line { display: block; min-width: 1.15em; height: 1em; border-bottom: 1px solid #988b69; }
 .notebook-check { display: block; margin-top: 12px; }
 .notebook-check input { accent-color: var(--green); margin-right: 4px; }
 .seal { background: #e6edd9; border: 1px solid #c7d4ae; border-radius: 12px; padding: 13px; margin-block: 12px; }
@@ -252,10 +268,10 @@ fieldset legend { padding: 0; }
     </div>
     <section class="route" id="route" aria-labelledby="routeTitle">
       <div class="section-head">
-        <div><h2 id="routeTitle" tabindex="-1">Dein Weg durchs Dorf</h2><p id="routeProgress">Halte deine Spuren im Heft fest. In den ersten fünf Räumen findest du je einen Teil des Codes.</p></div>
+        <div><h2 id="routeTitle" tabindex="-1">Dein Weg durchs Dorf</h2><p id="routeProgress">In den ersten fünf Räumen findest du je einen Teil des Codes.</p></div>
         <button class="btn btn-outline" type="button" id="openSchedule">Zeitplan für 90 Minuten</button>
       </div>
-      <p class="briefing"><strong>Vor dem ersten Raum · 8 Minuten.</strong> Lege dein Heft bereit. Schreibe den Titel ab und zeichne eine Tabelle mit drei Spalten: Bildzeichen, römische Zahl und Wert. Wenn ihr zu zweit rätselt, führt jede Person ihr eigenes Heft.</p>
+      <p class="briefing"><strong>Einstieg · 5 Minuten.</strong> Lest die Geschichte. Besprecht, wo ihr schon einmal römische Zahlen gesehen habt. Der erste Heftauftrag wartet am Dorftor.</p>
       <div class="station-grid" id="stationGrid"></div>
       <section class="clue-board" aria-labelledby="clueTitle">
         <div class="clue-head"><h2 id="clueTitle">Deine Fundstücke</h2><p id="clueCount">0 von 5 gefunden</p></div>
@@ -266,8 +282,7 @@ fieldset legend { padding: 0; }
       <p class="label">Fall gelöst · 8 Minuten zum Abschluss</p>
       <h2 id="finishTitle" tabindex="-1">Die Truhe springt auf!</h2>
       <p>Unter dem Deckel liegt die Karte. Asterix folgt den Markierungen. Obelix hat eine kürzere Methode: Er folgt dem Duft von gebratenen Wildschweinen.</p>
-      <p><strong>Abschluss im Heft.</strong> Schreibe einen Merksatz zur Addition und einen zur Subtraktion. Belege beide an derselben Zahl mit zwei Rechenschritten, etwa an <b>XIV = X + IV = 10 + (5 − 1) = 14</b>. Erfinde danach ein falsches Zahlenschild. Tausche es mit deinem Nachbarn und begründet eure Korrekturen.</p>
-      <p><strong>Wenn ihr noch Zeit habt.</strong> Erfindet einen neuen fünfstelligen Code. Schreibt für jede Ziffer ein römisches Fundstück und drei Hinweise, die genau eine Reihenfolge erlauben.</p>
+      <p><strong>Abschluss im Gespräch.</strong> Zeigt euch gegenseitig die Regeln im Heft. Erklärt am Beispiel <b>XIV</b>, wo ihr addiert und wo ihr abzieht. Nennt danach ein falsches Zahlenschild aus dem Archiv und begründet gemeinsam, wie es richtig lautet.</p>
     </section>
     <footer class="foot"><span id="saveInfo">Dein Fortschritt bleibt in diesem Browser.</span><button class="btn btn-subtle" id="openReset" type="button" hidden>Fortschritt zurücksetzen</button></footer>
   </section>
@@ -287,10 +302,10 @@ fieldset legend { padding: 0; }
 </dialog>
 <dialog class="dialog" id="schedule" aria-labelledby="scheduleTitle">
   <div class="dialog-head"><h2 id="scheduleTitle">Zeitplan für 90 Minuten</h2><form method="dialog"><button class="btn btn-outline" type="submit" autofocus>Schließen</button></form></div>
-  <p>Lege dein Heft bereit. Trage die Überschrift <strong>Die Spur der römischen Zahlen</strong> ein und halte Platz für eine Tabelle mit <strong>Bildzeichen, römischer Zahl und Wert</strong> frei. Ihr könnt allein oder zu zweit rätseln. Jede Person führt ihr eigenes Heft.</p>
+  <p>Ihr könnt allein oder zu zweit rätseln. Auf jeder Stationsseite steht, was in euer Heft kommt.</p>
   <table class="rule-table"><thead><tr><th scope="col">Abschnitt</th><th scope="col">Zeit</th></tr></thead><tbody id="scheduleRows"></tbody></table>
   <p class="timer-note">Die Zeiten helfen bei der Planung. Tipps und Heftaufträge bleiben jederzeit verfügbar, sobald der Raum offen ist.</p>
-  <p><strong>Abschluss auch bei offener Spur.</strong> Tauscht im Heft je einen Merksatz und ein Beispiel zur Addition oder Subtraktion aus. Prüft gegenseitig die Rechnung und erklärt euren nächsten Schritt.</p>
+  <p><strong>Abschluss auch bei offener Spur.</strong> Erklärt euch mündlich eine Regel und das zugehörige Beispiel aus einer Station, die ihr bereits bearbeitet habt.</p>
 </dialog>
 <dialog class="dialog" id="reset" aria-labelledby="resetTitle">
   <h2 id="resetTitle">Lernpfad neu beginnen?</h2>
@@ -299,23 +314,29 @@ fieldset legend { padding: 0; }
 </dialog>
 <script>
 'use strict';
-const openingMinutes = 8;
+const openingMinutes = 5;
 const closingMinutes = 8;
 const symbols = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+const clueHeadings = ['Fundstück', 'Römische Zahl', 'Wert'];
+const blankCell = '<span class="fill-line" aria-label="zum Ausfüllen"></span>';
 const stations = [
   {
-    title: 'Das Dorftor', skill: 'Grundzeichen zuordnen und ordnen', mark: 'I · V', tone: 'green', minutes: 8,
+    title: 'Das Dorftor', skill: 'Grundzeichen zuordnen und ordnen', mark: 'I · V', tone: 'green', minutes: 11,
     clue: { name: 'Fackel', roman: 'V' },
     story: 'Auf dem Tor hängt eine Wachstafel. Drei Zeichen sind eingeritzt: I, V und X. Obelix hält das X für eine Wegmarke. Asterix wischt den Staub fort. Unter jedem Buchstaben steht eine Zahl.',
     heading: 'Drei Zeichen, drei Werte',
     lesson: `<p>Die Römer schrieben Zahlen mit Buchstaben. Jedes Grundzeichen hat einen festen Wert. Beginne mit diesen drei.</p>
       <div class="symbols" aria-label="Grundzeichen">${symbolCards(['I', 'V', 'X'])}</div>
       <p>Selbst wenn jemand die Schilder vertauscht, steht I weiterhin für 1, V für 5 und X für 10.</p>`,
-    notes: [
-      'Schreibe die Regel auf: Jedes römische Grundzeichen hat einen festen Wert.',
-      'Lege eine Tabelle an und trage I = 1, V = 5 und X = 10 ein.',
-      'Ordne die Schilder X, I und V nach ihrem Wert. Schreibe auch auf, um wie viel X größer als V ist.'
-    ],
+    copy: `<p class="copy-title">Römische Zahlen</p>
+      ${notebookTable(['Römisches Zeichen', 'Wert'], Object.entries(symbols))}
+      <p class="copy-title rules-title">Regeln mit Beispielen</p>
+      ${copyRule('1. Grundzeichen', 'Jedes römische Grundzeichen hat einen festen Wert.', ['V steht für 5. X steht für 10.'])}`,
+    work: `<p>Blättere zur ersten Seite nach deiner Doppelseite. Schreibe dort die Überschrift und zeichne die Fundstück-Tabelle wie in der Vorlage. Die Felder füllst du erst, wenn du ein Fundstück gefunden hast.</p>
+      <div class="fill-sheet"><p class="copy-title">Rätsel und Fundstücke</p>
+      ${notebookTable(clueHeadings, Array.from({ length: 5 }, () => [blankCell, blankCell, blankCell]), true)}</div>
+      <p>Schreibe die zwei Zeilen darunter. Setze I, V und X vom kleinsten zum größten Wert ein und rechne die Differenz aus.</p>
+      ${fillLines('Station 1 · Das Dorftor', ['___ < ___ < ___', '10 − 5 = ___'])}`,
     questions: [
       { prompt: 'Asterix sucht den Stempel mit dem Wert 5. Welchen nimmt er?', options: ['I', 'V', 'X'], answer: 'V', hint: 'Schau auf die mittlere Zeichenkarte.', explain: 'V steht für 5.' },
       { prompt: 'Welche Reihe ist vom kleinsten zum größten Wert geordnet?', options: ['X, V, I', 'V, I, X', 'I, V, X'], answer: 'I, V, X', hint: 'Lies deine geordnete Reihe im Heft.', explain: 'I, V, X entspricht 1, 5, 10.' },
@@ -330,11 +351,11 @@ const stations = [
     lesson: `<p>Bei absteigend geordneten Zeichen addierst du die Werte. Gleiche Zeichen kannst du ebenfalls zusammenzählen.</p>
       <div class="examples"><div class="example"><b>III</b> = 1 + 1 + 1 = 3</div><div class="example"><b>VIII</b> = 5 + 1 + 1 + 1 = 8</div><div class="example"><b>XIII</b> = 10 + 1 + 1 + 1 = 13</div></div>
       <p class="note">I und X stehen in unserer Schreibweise höchstens dreimal direkt hintereinander.</p>`,
-    notes: [
-      'Schreibe die Additionsregel und die Wiederholungsregel für I und X ab. Notiere VIII mit seiner Rechnung.',
-      'Zerlege XXIII in Einzelwerte. Schreibe 16 und 27 mit römischen Zeichen.',
-      'Zähle die Äpfel aus den Körben VIII und XIII zusammen. Schreib die Summe erst mit Ziffern, dann römisch.'
-    ],
+    copy: copyRule('2. Addieren', 'Stehen die Zeichen vom größten zum kleinsten Wert, addiere ich ihre Werte. Gleich große Zeichen addiere ich mit.', [
+      'VIII = 5 + 1 + 1 + 1 = 8', 'XIII = 10 + 1 + 1 + 1 = 13'
+    ]),
+    work: `<p>Schreibe die Zeilen ab und fülle die Lücken. In die letzte Lücke jeder Zeile mit „römisch“ gehört eine römische Zahl.</p>
+      ${fillLines('Station 2 · Der Vorratskeller', ['XXIII = ___ + ___ + ___ + ___ + ___ = ___', '16 römisch = ___', '27 römisch = ___', 'VIII und XIII zusammen: ___ + ___ = ___, römisch = ___'])}`,
     questions: [
       { prompt: 'Welcher Wert steht bei deiner Zerlegung von XXIII?', kind: 'number', answer: '23', hint: 'Addiere zwei X und drei I.', explain: 'XXIII = 10 + 10 + 1 + 1 + 1 = 23.' },
       { prompt: 'Wie lautet 27 auf einem neuen Korbschild?', kind: 'roman', answer: 'XXVII', hint: 'Zerlege 27 in 20 + 5 + 2.', explain: 'XX + V + II ergibt XXVII.' },
@@ -351,11 +372,11 @@ const stations = [
         <div class="swap-options" role="group" aria-label="Position des Zeichens I"><button class="btn btn-outline" type="button" data-side="before" aria-pressed="true">I vor V</button><button class="btn btn-outline" type="button" data-side="after" aria-pressed="false">I nach V</button></div>
         <output id="swapResult" aria-live="polite">IV = 5 − 1 = 4</output></div>
       <div class="examples"><div class="example"><b>IX</b> = 10 − 1 = 9<br><b>XI</b> = 10 + 1 = 11</div><div class="example"><b>XIV</b> = X + IV = 10 + (5 − 1) = 14</div></div>`,
-    notes: [
-      'Schreibe die Subtraktionsregel für I ab. Notiere IV, VI, IX und XI jeweils mit Rechnung und Wert.',
-      'Schreibe die Rechenwege für XXIV und XXVI auf. Markiere das Abziehpaar und berechne den Unterschied.',
-      'Begründe in einem Satz, warum IIX keine gültige Schreibweise für 8 ist. Notiere die richtige Schreibweise.'
-    ],
+    copy: copyRule('3. Abziehen', 'Bei den Paaren IV, IX, XL, XC, CD und CM ziehe ich den Wert des ersten Zeichens vom Wert des zweiten ab.', [
+      'IV = 5 − 1 = 4', 'IX = 10 − 1 = 9', 'Zum Vergleich: VI = 5 + 1 = 6.'
+    ]),
+    work: `<p>Schreibe die Zeilen ab und fülle die Lücken. Unterstreiche in XXIV das Abziehpaar. Schreibe bei „weil“ einen Grund auf.</p>
+      ${fillLines('Station 3 · Die Weggabelung', ['XXIV = 20 + (___ − ___) = ___', 'XXVI = 20 + ___ + ___ = ___', 'Unterschied = ___ − ___ = ___', 'IIX ist falsch, weil ___.', '8 römisch = ___'])}`,
     questions: [
       { prompt: 'Welches Schild zeigt den kürzeren Pfad?', options: ['VI', 'IV', 'Beide sind gleich lang'], answer: 'IV', hint: 'Wo steht das I vor dem V?', explain: 'IV ist 4. VI ist 6.' },
       { prompt: 'Wie viele Einheiten liegen zwischen XXIV und XXVI?', kind: 'number', answer: '2', hint: 'Ziehe den kleineren der beiden Werte aus deinem Heft vom größeren ab.', explain: 'XXVI = 26 und XXIV = 24. Die Differenz ist 2.' },
@@ -368,16 +389,17 @@ const stations = [
     clue: { name: 'Krug', roman: 'CMIV' },
     story: 'Das nächste Fundstück steckt in einer Tonform. Daneben liegen vier neue Stempel und mehrere beschriftete Schubladen. Asterix liest die Anweisung: „Hunderter, Zehner, Einer. Wer sie trennt, findet das richtige Fach.“',
     heading: 'Große Zahlen in Blöcken lesen',
-    lesson: `<p>Diese vier Grundzeichen ergänzen deine Tabelle.</p>
+    lesson: `<p>Diese vier Grundzeichen findest du schon in deiner Tabelle.</p>
       <div class="symbols" aria-label="Weitere Grundzeichen">${symbolCards(['L', 'C', 'D', 'M'])}</div>
       <table class="rule-table"><thead><tr><th scope="col">Paar</th><th scope="col">Rechnung</th></tr></thead><tbody><tr><td>XL</td><td>50 − 10 = 40</td></tr><tr><td>XC</td><td>100 − 10 = 90</td></tr><tr><td>CD</td><td>500 − 100 = 400</td></tr><tr><td>CM</td><td>1000 − 100 = 900</td></tr></tbody></table>
       <p>Zerlege beim Schreiben in Tausender, Hunderter, Zehner und Einer. Lass Stellen mit einer 0 aus. Beim Lesen erkennst du die Abziehpaare und addierst die Werte der Blöcke.</p>
       <div class="example">249 = 200 + 40 + 9 → <b>CC · XL · IX</b> → <b>CCXLIX</b></div>`,
-    notes: [
-      'Ergänze deine Zeichentabelle um L, C, D und M. Schreibe alle sechs Abziehpaare mit ihren Werten auf.',
-      'Notiere die Regel zum Zerlegen. Zeige am Beispiel 249, wie aus den Teilwerten eine römische Zahl wird.',
-      'Schreibe 404 und 944 römisch. Lies MMXLIX und markiere bei allen drei Zahlen die Blöcke.'
-    ],
+    copy: copyRule('4. Zahlen zerlegen', 'Beim Schreiben zerlege ich die Zahl in Tausender, Hunderter, Zehner und Einer. Stellen mit einer 0 lasse ich aus. Beim Lesen suche ich die Blöcke und addiere ihre Werte.', [
+      '249 = 200 + 40 + 9', '200 = CC, 40 = XL, 9 = IX', 'Also gilt: 249 = CCXLIX.',
+      'XL = 40, XC = 90, CD = 400, CM = 900.'
+    ]),
+    work: `<p>Schreibe die Zeilen ab und fülle die Lücken. Auf der rechten Seite des Pfeils schreibst du die römischen Blöcke ohne Leerzeichen zusammen.</p>
+      ${fillLines('Station 4 · Die Werkstatt', ['404 = ___ + ___ → ___', '944 = ___ + ___ + ___ → ___', 'MMXLIX = ___ + ___ + ___ = ___'])}`,
     questions: [
       { prompt: 'Welche römische Aufschrift gehört zur Schublade 404?', kind: 'roman', answer: 'CDIV', hint: 'Es gibt einen Hunderterblock und einen Einerblock. Lass den Zehner aus.', explain: '404 = 400 + 4, also CD + IV = CDIV.' },
       { prompt: 'Auf dem nächsten Fach muss 944 stehen. Setze die Aufschrift zusammen.', kind: 'roman', answer: 'CMXLIV', hint: 'Die Hunderter, Zehner und Einer ergeben jeweils ein Abziehpaar.', explain: '944 = 900 + 40 + 4. CM + XL + IV ergibt CMXLIV.' },
@@ -394,11 +416,11 @@ const stations = [
       <p>Als Abziehpaare sind <b>IV, IX, XL, XC, CD und CM</b> möglich. Innerhalb eines Paars ziehst du genau ein Zeichen ab.</p>
       <div class="example"><b>XXXX</b> wird zu <b>XL</b>. Vier X hintereinander passen hier nicht zur Wiederholungsregel.</div>
       <p>Zum Rechnen übersetzt du zuerst beide Zahlen. Erst dann addierst, subtrahierst oder vergleichst du.</p>`,
-    notes: [
-      'Schreibe die Regeln zum Wiederholen und Abziehen in eigenen Worten auf.',
-      'Korrigiere IIII für 4, IL für 49, IIC für 98 und XM für 990. Begründe zwei Korrekturen vollständig.',
-      'Vergleiche CMXLIV und CMXCIV. Berechne danach die Differenz MMVI − MCMXCIV. Schreibe den Rechenweg und das Ergebnis in beiden Schreibweisen auf.'
-    ],
+    copy: copyRule('5. Zeichen wiederholen', 'I, X, C und M dürfen höchstens dreimal direkt hintereinander stehen. V, L und D dürfen in einer römischen Zahl jeweils höchstens einmal vorkommen.', [
+      'XXX = 10 + 10 + 10 = 30.', 'Für 40 schreibe ich XL. XXXX hätte vier X hintereinander.'
+    ]),
+    work: `<p>Schreibe die Zeilen ab und fülle die Lücken. Begründe bei IIII und IL in je einem Satz, welche Regel das Schild verletzt.</p>
+      ${fillLines('Station 5 · Das Archiv', ['IIII → ___, weil ___.', 'IL → ___, weil ___.', '98 römisch = ___ statt IIC.', '990 römisch = ___ statt XM.', 'Unterschied CMXCIV und CMXLIV: ___ − ___ = ___', 'MMVI − MCMXCIV: ___ − ___ = ___, römisch = ___'])}`,
     questions: [
       { prompt: 'Wie muss das Schild für 49 lauten, das hier fälschlich IL zeigt?', kind: 'roman', answer: 'XLIX', hint: 'Nutze je einen Block für 40 und für 9.', explain: '49 = 40 + 9 = XL + IX. IL steht nicht auf der Liste der Abziehpaare.' },
       { prompt: 'Jemand wollte 98 mit IIC schreiben. Korrigiere das Schild.', kind: 'roman', answer: 'XCVIII', hint: 'Schreibe 98 als 90 + 8.', explain: '98 = 90 + 5 + 1 + 1 + 1. Das ergibt XCVIII.' },
@@ -415,11 +437,11 @@ const stations = [
       <ol><li>Der Stern liegt genau in der Mitte.</li><li>Die Fackel liegt unmittelbar rechts vom Stern.</li><li>Das Blatt liegt unmittelbar links vom Krug.</li></ol></div>
       <p>Ordne zuerst die Bildzeichen in die fünf Mulden. Jede Mulde braucht anschließend genau <strong>eine Ziffer</strong>. Lies dafür die römische Zahl auf dem passenden Fundstück und nimm die <strong>Einerziffer in der Dezimalschreibweise</strong>.</p>
       <div class="example">Muster: <b>XXII</b> hat den Wert 22 und liefert die Ziffer 2.</div>`,
-    notes: [
-      'Zeichne fünf Felder in einer Reihe. Setze die Bildzeichen mithilfe der Inschrift ein. Erkläre in einem Satz, warum das letzte Zeichen nur an diese Stelle passt.',
-      'Notiere unter jedem Feld die römische Zahl, ihren Wert in Ziffern und die Einerziffer.',
-      'Schreibe den fünfstelligen Code auf. Als Probe vor dem Öffnen addiere die zwei größten Fundstückwerte.'
-    ],
+    work: `<p>Schreibe die Überschrift und zeichne die Tabelle in deinen Rätselteil. Fülle jede Zeile aus. Die Reihenfolge findest du mit der Inschrift am Schloss. Für „Einer“ schreibst du nur die letzte Ziffer des Werts auf.</p>
+      <div class="fill-sheet"><p class="copy-title">Station 6 · Der Code der Truhe</p>
+      ${notebookTable(['Platz', 'Bildzeichen', 'Römische Zahl', 'Wert', 'Einer'], Array.from({ length: 5 }, (_, i) => [i + 1, blankCell, blankCell, blankCell, blankCell]), true)}</div>
+      <p>Schreibe die drei Zeilen unter die Tabelle und fülle die Lücken. Addiere für die Probe die zwei größten Werte aus der Tabelle.</p>
+      ${fillLines('', ['Auf Platz 5 liegt ___, weil ___.', 'Code (Einer von Platz 1 bis 5): ___ ___ ___ ___ ___', 'Probe: ___ + ___ = ___, römisch = ___'])}`,
     questions: [
       { prompt: 'Welches Bildzeichen gehört in die letzte Mulde ganz rechts?', options: ['Der Krug', 'Die Fackel', 'Der Schlüssel', 'Das Blatt'], answer: 'Der Schlüssel', hint: 'Stern und Fackel belegen 3 und 4. Wo passen zwei freie Plätze direkt nebeneinander?', explain: 'Blatt und Krug belegen 1 und 2. Stern und Fackel liegen auf 3 und 4. Damit bleibt 5 für den Schlüssel frei.' },
       { prompt: 'Zuerst die Probe. Addiere die beiden größten Fundstückwerte und gib die Summe römisch ein.', kind: 'roman', answer: 'CMXC', hint: 'Vergleiche die Werte in deinem Heft. Die Summe besteht aus einem Hunderter- und einem Zehnerblock.', explain: '904 + 86 = 990. 990 = 900 + 90 und wird als CMXC geschrieben.' },
@@ -435,6 +457,21 @@ let progress = loadProgress();
 
 function symbolCards(keys) {
   return keys.map(key => `<span class="symbol-ref"><b>${key}</b><span>${symbols[key]}</span></span>`).join('');
+}
+
+function notebookTable(headings, rows, compact = false) {
+  const header = headings.map(heading => `<th scope="col">${heading}</th>`).join('');
+  const body = rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('');
+  return `<table class="notebook-table${compact ? ' compact' : ''}"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function copyRule(title, rule, examples) {
+  return `<p class="copy-rule">${title}</p><p>${rule}</p><p><strong>${examples.length === 1 ? 'Beispiel' : 'Beispiele'}</strong><br>${examples.join('<br>')}</p>`;
+}
+
+function fillLines(heading, lines) {
+  const title = heading ? `<p class="copy-title">${heading}</p>` : '';
+  return `<div class="fill-sheet">${title}${lines.map(line => `<p>${line.replace(/</g, '&lt;')}</p>`).join('')}</div>`;
 }
 
 function loadProgress() {
@@ -479,7 +516,7 @@ function renderStatus() {
   $('progressPips').innerHTML = stations.map((_, index) => `<span class="${isComplete(index) ? 'filled' : ''}"></span>`).join('');
   $('routeProgress').textContent = completed
     ? `${completed} von ${stations.length} Rätselräumen gelöst. Deine Fundstücke stehen unten.`
-    : 'Halte deine Spuren im Heft fest. In den ersten fünf Räumen findest du je einen Teil des Codes.';
+    : 'In den ersten fünf Räumen findest du je einen Teil des Codes.';
   $('clueCount').textContent = `${Math.min(completed, stations.length - 1)} von ${stations.length - 1} gefunden`;
   $('clueBoard').innerHTML = clueCards();
   $('saveInfo').textContent = storageAvailable ? 'Dein Fortschritt bleibt in diesem Browser.' : 'Dein Fortschritt bleibt bis zum Neuladen oder Schließen dieser Seite erhalten.';
@@ -508,6 +545,9 @@ function renderHome(focusId) {
 function renderLesson(index) {
   const station = stations[index];
   const finalRoom = index === stations.length - 1;
+  const copyDirection = index === 0
+    ? 'Öffne dein Heft auf einer freien Doppelseite. Beginne links oben. Schreibe alles im weißen Kasten ab, auch die Überschriften, die ganze Tabelle und das Beispiel. Lass auf der Doppelseite Platz für die nächsten Regeln.'
+    : 'Schreibe den weißen Kasten unter die letzte Regel auf deiner Doppelseite. Übernimm die Überschrift, den ganzen Regeltext und alle Beispiele.';
   $('home').hidden = true;
   $('lesson').hidden = false;
   $('lesson').innerHTML = `<nav class="lesson-nav" aria-label="Lernpfad"><a class="btn btn-subtle" href="#route">← Dorfkarte</a><span id="lessonProgress">${doneCount()} von ${stations.length} Räumen gelöst</span></nav>
@@ -515,8 +555,10 @@ function renderLesson(index) {
     <div class="lesson-grid"><section class="panel explanation" aria-labelledby="explanationTitle"><p class="label">Entdecken</p><h2 id="explanationTitle">${station.heading}</h2>${station.lesson}
     ${finalRoom ? `<div class="clue-board"><div class="clue-head"><h3>Deine Fundstücke</h3></div><div class="clues">${clueCards()}</div></div>` : ''}
     <section class="notebook" aria-labelledby="notebookTitle"><h3 id="notebookTitle">Ins Heft</h3>
-    ${index === 0 ? '<p>Falls du es noch nicht gemacht hast, schreibe die Überschrift ab und lege eine Fundstück-Tabelle mit den Spalten Bildzeichen, römische Zahl und Wert an.</p>' : ''}
-    <ol>${station.notes.map(note => `<li>${note}</li>`).join('')}</ol>
+    ${station.copy ? `<section class="notes-step"><h4>1. Genau abschreiben</h4><p>${copyDirection}</p><div class="copy-sheet">${station.copy}</div></section>` : ''}
+    <section class="notes-step"><h4>${station.copy ? '2. ' : ''}Im Rätselteil selbst lösen</h4>
+    ${index > 0 && !finalRoom ? '<p>Schreibe unter deine letzte Station im Rätselteil weiter.</p>' : ''}
+    ${station.work}</section>
     <div id="notebookGate"></div></section></section>
     <section class="panel practice" id="practice" aria-labelledby="practiceTitle"></section></div>`;
   const swapButtons = $('lesson').querySelectorAll('[data-side]');
@@ -542,7 +584,7 @@ function renderNotebookGate(index) {
     return;
   }
   gate.innerHTML = `<form id="notebookForm">
-    <label class="notebook-check"><input id="notebookWritten" type="checkbox" required> Ich habe alle Aufträge dieser Station ins Heft geschrieben.</label>
+    <label class="notebook-check"><input id="notebookWritten" type="checkbox" required> Ich habe den Heftauftrag fertig.</label>
     <div class="actions"><button type="submit" class="btn btn-primary">Rätsel öffnen</button></div></form>`;
   $('notebookForm').addEventListener('submit', event => {
     event.preventDefault();
@@ -560,7 +602,7 @@ function renderPractice(index, focus = false) {
   const practice = $('practice');
   if (!progress[index].written) {
     practice.innerHTML = `<p class="label">Rätselraum</p><h2 id="practiceTitle">Das Rätsel ist verschlossen</h2>
-      <p>Schreibe zuerst die Regeln, Zahlen und Rechnungen ins Heft. Danach kannst du hier mit deinem Heft weiterknobeln.</p>
+      <p>Erledige zuerst den Heftauftrag dieser Station. Danach kannst du hier mit deinem Heft weiterknobeln.</p>
       <button class="btn btn-outline" type="button" id="goToNotes">Zum Heftauftrag</button>`;
     $('goToNotes').addEventListener('click', () => focusAndScroll($('notebookWritten')));
     return;
@@ -569,7 +611,8 @@ function renderPractice(index, focus = false) {
     const clue = station.clue;
     const target = clue ? `#station-${index + 2}` : '#finale';
     practice.innerHTML = `<p class="label">Raum gelöst</p><h2 id="practiceTitle" tabindex="-1">${clue ? 'Ein Fundstück!' : 'Das Schloss klickt!'}</h2>
-      ${clue ? `<div class="seal"><p><strong>${clue.name} · ${clue.roman}</strong></p><p>Ergänze das Bildzeichen, die römische Zahl und ihren Wert in deiner Fundstück-Tabelle im Heft.</p></div>` : '<p>Die Karte zum Festmahl liegt unter dem Deckel. In deinem Heft steht, wie du den Code geknackt hast.</p>'}
+      ${clue ? `<div class="seal"><p><strong>${clue.name} · ${clue.roman}</strong></p><p>Fülle in deiner Fundstück-Tabelle Zeile ${index + 1} aus. Übernimm den Namen und die römische Zahl aus dieser Zeile. Rechne den Wert selbst aus.</p>
+      ${notebookTable(clueHeadings, [[clue.name, clue.roman, blankCell]], true)}</div>` : '<p>Die Karte zum Festmahl liegt unter dem Deckel. In deinem Heft steht, wie du den Code geknackt hast.</p><details class="hint"><summary>Zusatzrätsel, wenn du noch Zeit hast</summary><p>Erfinde im Rätselteil fünf neue römische Fundstücke und drei Hinweise, die genau eine Reihenfolge erlauben. Lass den Code von jemand anderem prüfen.</p></details>'}
       <div class="actions"><a class="btn btn-primary" href="${target}">${clue ? 'Fundstück notiert – weiter' : 'Zum Abschluss'} <span aria-hidden="true">→</span></a>
       <button type="button" class="btn btn-outline" id="reviewPractice" aria-expanded="false" aria-controls="reviewAnswers">Lösungswege ansehen</button></div><div id="reviewAnswers" hidden></div>`;
     $('reviewPractice').addEventListener('click', () => {
@@ -673,7 +716,7 @@ document.querySelector('.skip').addEventListener('click', event => {
 });
 $('referenceSymbols').innerHTML = symbolCards(Object.keys(symbols));
 $('scheduleRows').innerHTML = [
-  ['Einstieg und Heft vorbereiten', openingMinutes],
+  ['Einstieg und Gespräch', openingMinutes],
   ...stations.map((station, index) => [`${index + 1} · ${station.title}`, station.minutes]),
   ['Abschluss und Austausch', closingMinutes]
 ].map(([name, time]) => `<tr><td>${name}</td><td>${time} Min.</td></tr>`).join('');
